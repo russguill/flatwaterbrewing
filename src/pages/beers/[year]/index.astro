@@ -35,7 +35,7 @@ const older = list[i + 1];
 
     <div class="water" aria-hidden="true" style="height: 40px; border-radius: 16px"><i style="height: 8px"></i><i style="height: 8px"></i></div>
 
-    <ul class="cards">{beers.map((b) => <li><BeerCard beer={b} headingLevel="h2" /></li>)}</ul>
+    <ul class="cards">{beers.map((b, i) => <li><BeerCard beer={b} index={i} headingLevel="h2" /></li>)}</ul>
   </div>
 </Base>
 

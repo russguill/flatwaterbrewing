@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import BeerArt from '../../../components/BeerArt.astro';
-import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, qty } from '../../../lib/beers';
+import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, qty, styleUrl } from '../../../lib/beers';
 
 export async function getStaticPaths() {
   const beers = await allBeers();
@@ -45,7 +45,7 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
           : <BeerArt beer={beer} class="hero-art" />}
         <div class="stack hero-text">
           <div class="tags">
-            <span class="tag tag-style" data-pagefind-filter="style">{d.style}</span>
+            <a class="tag tag-style tag-link" href={styleUrl(d.style)} data-pagefind-filter="style">{d.style}</a>
             {d.status && <span class={`tag tag-${d.status}`}>{statusLabel[d.status]}</span>}
           </div>
           <h1 class="display" style="font-size: clamp(38px, 5vw, 64px)" data-pagefind-meta="title">{d.name}</h1>

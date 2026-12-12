@@ -3,9 +3,10 @@
 import type { Beer } from '../lib/beers';
 import { artVariant } from '../lib/beers';
 
-interface Props { beer: Beer; class?: string; style?: string }
-const { beer, class: cls = '', style } = Astro.props;
-const v = artVariant(beer);
+interface Props { beer: Beer; class?: string; style?: string; variant?: number }
+const { beer, class: cls = '', style, variant } = Astro.props;
+// In a list, the card's position picks the drawing so neighbours always differ.
+const v = variant ?? artVariant(beer);
 ---
 <div class={`art art-${v} ${cls}`} style={style} aria-hidden="true">
   <span class="sun"></span>

@@ -5,7 +5,9 @@ import { allBeers } from '../lib/beers';
 
 const beers = await allBeers();
 const onTap = beers.filter((b) => b.data.status === 'on-tap');
-const recent = beers.slice(0, 3);
+const fermenting = beers.filter((b) => b.data.status === 'fermenting');
+// If nothing is marked on tap or fermenting, fall back to the newest batches.
+const recent = onTap.length + fermenting.length === 0 ? beers.slice(0, 3) : [];
 ---
 <Base>
   <section class="hero" aria-labelledby="hero-title">
@@ -14,7 +16,7 @@ const recent = beers.slice(0, 3);
       <h1 id="hero-title" class="display h1 hero-title">Small batches from the flat water state</h1>
       <p class="hero-lead">Homebrewed beer, with notes on how each batch came together.</p>
       <div class="hero-actions">
-        <a class="btn btn-sun" href="/beers/">See the beers</a>
+        <a class="btn btn-sun" href={onTap.length ? '#on-tap' : '/beers/'}>See what’s on tap</a>
         <a class="btn btn-cream" href="/about/">About the brewery</a>
       </div>
       <div class="hero-sun" aria-hidden="true"></div>
@@ -30,20 +32,35 @@ const recent = beers.slice(0, 3);
           <h2 id="on-tap" class="display h2">On tap now</h2>
         </div>
       </div>
-      <ul class="cards">{onTap.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+      <ul class="cards">{onTap.map((b, i) => <li><BeerCard beer={b} index={i} /></li>)}</ul>
     </section>
   )}
 
-  <section class="section wrap" aria-labelledby="recent">
-    <div class="section-head">
-      <div class="stack" style="gap: 10px">
-        <p class="eyebrow">Off the brew stand</p>
-        <h2 id="recent" class="display h2">Recent batches</h2>
+  {fermenting.length > 0 && (
+    <section class="section wrap" aria-labelledby="fermenting" style="padding-top: 0">
+      <div class="section-head">
+        <div class="stack" style="gap: 10px">
+          <p class="eyebrow">Coming up</p>
+          <h2 id="fermenting" class="display h2">In the fermenter</h2>
+        </div>
+        <a href="/beers/" class="mono" style="padding: 12px 0">All beers →</a>
       </div>
-      <a href="/beers/" class="mono" style="padding: 12px 0">All beers →</a>
-    </div>
-    <ul class="cards">{recent.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
-  </section>
+      <ul class="cards">{fermenting.map((b, i) => <li><BeerCard beer={b} index={i} /></li>)}</ul>
+    </section>
+  )}
+
+  {recent.length > 0 && (
+    <section class="section wrap" aria-labelledby="recent">
+      <div class="section-head">
+        <div class="stack" style="gap: 10px">
+          <p class="eyebrow">Off the brew stand</p>
+          <h2 id="recent" class="display h2">Recent batches</h2>
+        </div>
+        <a href="/beers/" class="mono" style="padding: 12px 0">All beers →</a>
+      </div>
+      <ul class="cards">{recent.map((b, i) => <li><BeerCard beer={b} index={i} /></li>)}</ul>
+    </section>
+  )}
 </Base>
 
 <style>

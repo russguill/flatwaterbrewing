@@ -6,7 +6,7 @@ style: "Altbier"
 styleGuide: "BJCP 2021 7B"
 brewed: "2026-11-07"
 packaged: "2026-11-21"
-status: null
+status: "on-tap"
 batchGallons: 5.24
 boilMinutes: 90
 og: 1.056

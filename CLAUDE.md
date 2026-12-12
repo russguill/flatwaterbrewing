@@ -9,7 +9,8 @@ Russ's homebrewing site, built with Astro. A hobby, not a business: never add an
   - Two versions of the same beer in one year: add a number, `sorachi-saison-2.md`.
   - Names in URLs: lowercase, hyphens, no accents or punctuation (Kölsch → kolsch). Drop the year and any `V1`/`V2` from the name; the version goes in the `version` field.
 - `src/content/writing/{title}.md` → `/writing/{title}/`. The `/writing/` landing page and the Writing nav link are held back until a few articles exist.
-- Pages and the year/beer list pages are generated from these files. Search (Pagefind) is built automatically by `npm run build`. Nothing needs a hand-kept index.
+- `/beers/style/{style}/` lists every beer of one style, from each beer's `style` field. Keep style names consistent (same spelling every time) so beers group together.
+- Pages and the year, style, and beer list pages are generated from these files. Search (Pagefind) is built automatically by `npm run build`. Nothing needs a hand-kept index.
 - The field list and its rules live in `src/content.config.ts`. A wrong or missing required field fails the build on purpose.
 
 ## Updating the site

@@ -84,6 +84,8 @@ a:hover { color: var(--kettle); }
 .tags { display: flex; flex-wrap: wrap; gap: 8px; }
 .tag { font-family: var(--mono); font-weight: 500; font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 11px; border-radius: 999px; background: var(--cream); color: var(--kettle); }
 .tag-style { background: transparent; color: var(--ember); border: 1.5px solid var(--ember); padding: 4px 10px; }
+.tag-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; font-size: 13px; text-decoration: none; }
+.tag-link:hover { background: var(--ember); color: var(--paper); }
 .tag-on-tap { background: var(--sky); }
 .tag-fermenting { background: var(--sun); }
 .tag-gone { background: var(--kettle); color: var(--cream); }

@@ -6,7 +6,7 @@ style: "American IPA"
 styleGuide: "BJCP 2021 21A"
 brewed: "2026-09-26"
 packaged: "2026-10-15"
-status: null
+status: "on-tap"
 batchGallons: 5.45
 boilMinutes: 75
 og: 1.061

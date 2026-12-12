@@ -1,0 +1,47 @@
+---
+import Base from '../../../layouts/Base.astro';
+import BeerCard from '../../../components/BeerCard.astro';
+import { allBeers, styles, styleSlug } from '../../../lib/beers';
+
+export async function getStaticPaths() {
+  const list = await styles();
+  return list.map((s) => ({ params: { style: styleSlug(s.name) }, props: { name: s.name } }));
+}
+
+const { name } = Astro.props;
+const beers = (await allBeers()).filter((b) => b.data.style === name);
+const guide = beers.find((b) => b.data.styleGuide)?.data.styleGuide;
+const others = (await styles()).filter((s) => s.name !== name);
+---
+<Base title={`${name} beers`} section="beers" description={`Every ${name} brewed at Flatwater Brewing.`}>
+  <div class="wrap stack" style="gap: 36px; padding-block: 40px 96px">
+    <nav aria-label="Breadcrumb" class="mono crumbs"><a href="/beers/">Beers</a> / Style / <span aria-current="page">{name}</span></nav>
+
+    <div class="stack" style="gap: 10px">
+      <p class="eyebrow">Style</p>
+      <h1 class="display" style="font-size: clamp(40px, 6vw, 80px)">{name}</h1>
+      <p class="lead" style="color: var(--bark)">
+        {beers.length} {beers.length === 1 ? 'beer' : 'beers'}{guide ? ` · ${guide}` : ''}
+      </p>
+    </div>
+
+    <div class="water" aria-hidden="true" style="height: 40px; border-radius: 16px"><i style="height: 8px"></i><i style="height: 8px"></i></div>
+
+    <ul class="cards">{beers.map((b, i) => <li><BeerCard beer={b} index={i} headingLevel="h2" /></li>)}</ul>
+
+    {others.length > 0 && (
+      <nav aria-label="Other styles" class="stack" style="gap: 12px; margin-top: 24px">
+        <span class="eyebrow" style="color: var(--kettle)">Other styles</span>
+        <div class="style-links">
+          {others.map((s) => <a class="tag tag-style tag-link" href={s.url}>{s.name} ({s.count})</a>)}
+        </div>
+      </nav>
+    )}
+  </div>
+</Base>
+
+<style>
+  .crumbs { font-size: 14px; color: var(--malt); }
+  .crumbs a { display: inline-block; padding: 6px 0; }
+  .style-links { display: flex; flex-wrap: wrap; gap: 10px; }
+</style>

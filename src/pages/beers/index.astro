@@ -1,10 +1,11 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BeerCard from '../../components/BeerCard.astro';
-import { allBeers, years, parts, beerUrl, formatShortDate } from '../../lib/beers';
+import { allBeers, years, styles, parts, beerUrl, styleUrl, formatShortDate } from '../../lib/beers';
 
 const beers = await allBeers();
 const yearList = await years();
+const styleList = await styles();
 const fermenting = beers.filter((b) => b.data.status === 'fermenting');
 const onTap = beers.filter((b) => b.data.status === 'on-tap');
 ---
@@ -19,22 +20,29 @@ const onTap = beers.filter((b) => b.data.status === 'on-tap');
   </section>
 
   <div class="wrap stack" style="gap: 64px; padding-block: 48px 96px">
+    <div class="stack" style="gap: 20px">
     <nav aria-label="Browse by year" class="years">
       <span class="eyebrow" style="color: var(--kettle)">By year</span>
       {yearList.map((y) => <a href={`/beers/${y}/`} class="mono">{y}</a>)}
     </nav>
 
+    <nav aria-label="Browse by style" class="styles-nav">
+      <span class="eyebrow" style="color: var(--kettle)">By style</span>
+      {styleList.map((st) => <a class="tag tag-style tag-link" href={st.url}>{st.name} ({st.count})</a>)}
+    </nav>
+    </div>
+
     {onTap.length > 0 && (
       <section aria-labelledby="h-on-tap" class="stack" style="gap: 24px">
         <h2 id="h-on-tap" class="display h3">On tap</h2>
-        <ul class="cards">{onTap.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+        <ul class="cards">{onTap.map((b, i) => <li><BeerCard beer={b} index={i} /></li>)}</ul>
       </section>
     )}
 
     {fermenting.length > 0 && (
       <section aria-labelledby="h-ferm" class="stack" style="gap: 24px">
         <h2 id="h-ferm" class="display h3">In the fermenter</h2>
-        <ul class="cards">{fermenting.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+        <ul class="cards">{fermenting.map((b, i) => <li><BeerCard beer={b} index={i} /></li>)}</ul>
       </section>
     )}
 
@@ -54,7 +62,7 @@ const onTap = beers.filter((b) => b.data.status === 'on-tap');
             {beers.map((b) => (
               <tr>
                 <th scope="row"><a href={beerUrl(b)}><strong>{b.data.name}</strong></a></th>
-                <td>{b.data.style}</td>
+                <td><a href={styleUrl(b.data.style)}>{b.data.style}</a></td>
                 <td class="mono" style="font-size: 15px">{formatShortDate(b.data.brewed)}, <a href={`/beers/${parts(b).year}/`}>{parts(b).year}</a></td>
                 <td class="num">{b.data.abv ? `${b.data.abv}%` : '—'}</td>
               </tr>
@@ -70,4 +78,6 @@ const onTap = beers.filter((b) => b.data.status === 'on-tap');
   .page-head { background: var(--sky); position: relative; overflow: hidden; }
   .years { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
   .years a { font-size: 17px; padding: 12px 4px; }
+  .styles-nav { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .styles-nav .eyebrow { margin-right: 8px; }
 </style>

@@ -24,6 +24,22 @@ export async function years() {
   return [...new Set(beers.map((b) => parts(b).year))].sort().reverse();
 }
 
+/** "German Pils" -> "german-pils", "Märzen" -> "marzen" */
+export function styleSlug(style: string) {
+  return style.normalize('NFKD').replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9]+/g, '-').replace(/^-|-$/g, '').toLowerCase();
+}
+
+export function styleUrl(style: string) {
+  return `/beers/style/${styleSlug(style)}/`;
+}
+
+/** Every style brewed, alphabetical, with how many beers each has. */
+export async function styles() {
+  const counts = new Map<string, number>();
+  for (const b of await allBeers()) counts.set(b.data.style, (counts.get(b.data.style) ?? 0) + 1);
+  return [...counts].map(([name, count]) => ({ name, count, url: styleUrl(name) })).sort((a, b) => a.name.localeCompare(b.name));
+}
+
 export const statusLabel = { fermenting: 'Fermenting', 'on-tap': 'On tap', gone: 'Gone' } as const;
 
 export function formatDate(date: Date | null | undefined) {

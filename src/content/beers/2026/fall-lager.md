@@ -5,7 +5,7 @@ style: "German Pils"
 styleGuide: "BJCP 2021 5D"
 brewed: "2026-10-03"
 packaged: "2026-11-14"
-status: null
+status: "on-tap"
 batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
