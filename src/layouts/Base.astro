@@ -8,7 +8,7 @@ interface Props {
   searchable?: boolean;
 }
 
-const { title, description = 'Small-batch beer, brewed at home in Lincoln, Nebraska. A homebrew hobby, not a business.', section, searchable = false } = Astro.props;
+const { title, description = 'Small-batch beer, brewed at home in Lincoln, Nebraska. Just a hobby.', section, searchable = false } = Astro.props;
 const fullTitle = title ? `${title} — Flatwater Brewing` : 'Flatwater Brewing';
 const links = [
   { href: '/beers/', label: 'Beers', key: 'beers' },
@@ -70,7 +70,7 @@ const links = [
         <nav aria-label="Footer">
           <a href="/beers/">Beers</a> &nbsp;·&nbsp; <a href="/about/">About</a> &nbsp;·&nbsp; <a href="/search/">Search</a>
         </nav>
-        <p class="footer-note" style="margin: 0">© {new Date().getFullYear()} Flatwater Brewing · A homebrew hobby, not a business</p>
+        <p class="footer-note" style="margin: 0">© {new Date().getFullYear()} Flatwater Brewing · Just a hobby</p>
       </div>
     </footer>
   </body>

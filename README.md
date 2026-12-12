@@ -1,6 +1,6 @@
 # Flatwater Brewing
 
-The website for Flatwater Brewing, a homebrew hobby in Lincoln, Nebraska. Not a business; nothing here is for sale.
+The website for Flatwater Brewing, a homebrew hobby in Lincoln, Nebraska. Nothing here is for sale.
 
 Built with [Astro](https://astro.build) and searchable with [Pagefind](https://pagefind.app).
 

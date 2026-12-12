@@ -6,7 +6,7 @@ style: "Märzen"
 styleGuide: "BJCP 2015 6A"
 brewed: "2026-08-22"
 packaged: "2026-09-16"
-status: null
+status: "gone"
 batchGallons: 5.33
 boilMinutes: 90
 og: 1.06

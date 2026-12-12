@@ -1,6 +1,6 @@
 # Flatwater Brewing site
 
-Russ's homebrewing site, built with Astro. A hobby, not a business: never add anything that sells, ships, or takes orders.
+Russ's homebrewing site, built with Astro. It's just a hobby: never add anything that sells, ships, or takes orders.
 
 ## How content is organized
 
@@ -39,4 +39,4 @@ Change nothing that wasn't asked for. Never guess a date, a status, a measuremen
 
 ## Writing style (for any copy on the site)
 
-Plain, warm, first person from Russ. Use the Oxford comma. Avoid these words and phrases: unlock, transform, revolutionize, future-proof, game-changer, strategic, shift, modern, today's, real (as in "real benefits"), supercharge, harness, leverage, optimize, streamline, fundamental, unleash, enhanced, unprecedented, seamless, powerful, intuitive, comprehensive, tailored, scalable, agile, dynamic, cutting-edge, best-in-class, next-generation, enable, crucial, essential, key, robust, distinct, important, elevate, align, proactive, explicitly, nuanced, innovative, intersection, moreover, "The goal?", "The result?", "the bottom line", thrilled, delve, foster, emphasize.
+Plain, warm, first person from Russ. Use the Oxford comma. No "this, not that" phrasing ("a hobby, not a business"): say what it is. Avoid these words and phrases: unlock, transform, revolutionize, future-proof, game-changer, strategic, shift, modern, today's, real (as in "real benefits"), supercharge, harness, leverage, optimize, streamline, fundamental, unleash, enhanced, unprecedented, seamless, powerful, intuitive, comprehensive, tailored, scalable, agile, dynamic, cutting-edge, best-in-class, next-generation, enable, crucial, essential, key, robust, distinct, important, elevate, align, proactive, explicitly, nuanced, innovative, intersection, moreover, "The goal?", "The result?", "the bottom line", thrilled, delve, foster, emphasize.
