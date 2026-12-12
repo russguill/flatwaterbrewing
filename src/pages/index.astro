@@ -12,7 +12,6 @@ const recent = onTap.length + fermenting.length === 0 ? beers.slice(0, 3) : [];
 <Base>
   <section class="hero" aria-labelledby="hero-title">
     <div class="wrap hero-inner">
-      <p class="hero-place">Lincoln, Nebraska</p>
       <h1 id="hero-title" class="display h1 hero-title">Small batches from the flat water state</h1>
       <p class="hero-lead">Homebrewed beer, with notes on how each batch came together.</p>
       <div class="hero-actions">
@@ -66,8 +65,6 @@ const recent = onTap.length + fermenting.length === 0 ? beers.slice(0, 3) : [];
 <style>
   .hero { background: var(--rust); color: var(--paper); overflow: hidden; }
   .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-top: 88px; }
-  .hero-place { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
-    background: var(--kettle); color: var(--cream); padding: 7px 16px; border-radius: 999px; }
   .hero-title { max-width: 14ch; color: var(--paper); }
   .hero-lead { margin: 0; font-size: 24px; line-height: 1.45; max-width: 34ch; }
   .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px; }

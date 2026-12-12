@@ -26,7 +26,13 @@ body {
   font-family: var(--body);
   font-size: 18px;
   line-height: 1.6;
+  /* Keep the footer at the bottom of the window on short pages, like Search. */
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
 }
+body > main { flex: 1 0 auto; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: var(--ember); text-underline-offset: 3px; }
 a:hover { color: var(--kettle); }
