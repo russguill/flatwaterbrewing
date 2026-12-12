@@ -11,9 +11,10 @@ batchGallons: 5.24
 boilMinutes: 90
 og: 1.056
 fg: 1.016
-abv: 5.3
-srm: 13.8
-ibu: null
+abv: 5.26
+srm: 13.77
+srmEstimated: false
+ibu: 27.9
 grains:
   - {"name": "Pilsner Malt", "amount": 9.0, "unit": "lb", "supplier": "Weyermann", "share": 81.8}
   - {"name": "Barke Munich Malt", "amount": 1.0, "unit": "lb", "supplier": "Weyermann", "share": 9.1}

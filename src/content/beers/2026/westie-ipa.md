@@ -11,9 +11,10 @@ batchGallons: 5.45
 boilMinutes: 75
 og: 1.061
 fg: 1.011
-abv: 6.6
-srm: 6.9
-ibu: null
+abv: 6.58
+srm: 6.87
+srmEstimated: false
+ibu: 88.4
 grains:
   - {"name": "Standard 2-Row", "amount": 12.0, "unit": "lb", "supplier": "Rahr", "share": 91.4}
   - {"name": "Barke Munich Malt", "amount": 8.0, "unit": "oz", "supplier": "Weyermann", "share": 3.8}

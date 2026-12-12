@@ -10,8 +10,9 @@ batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
 fg: 1.01
-abv: 4.9
-srm: 4.2
+abv: 4.89
+srm: 4.17
+srmEstimated: false
 ibu: 32.2
 grains:
   - {"name": "Isaria 1924", "amount": 4.0, "unit": "lb", "supplier": "Weyermann", "share": 44.4}

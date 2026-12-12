@@ -10,9 +10,10 @@ batchGallons: 5.57
 boilMinutes: 65
 og: 1.064
 fg: 1.017
-abv: 6.1
-srm: 6.5
-ibu: null
+abv: 6.15
+srm: 6.49
+srmEstimated: false
+ibu: 74.3
 grains:
   - {"name": "Standard 2-Row", "amount": 12.5, "unit": "lb", "supplier": "Rahr", "share": 95.2}
   - {"name": "2-Row Caramel Malt 40L", "amount": 10.0, "unit": "oz", "supplier": "Briess", "share": 4.8}

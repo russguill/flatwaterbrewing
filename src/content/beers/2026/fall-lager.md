@@ -10,9 +10,10 @@ batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
 fg: 1.01
-abv: 4.9
-srm: 5.0
-ibu: null
+abv: 4.86
+srm: 5.01
+srmEstimated: false
+ibu: 25.5
 grains:
   - {"name": "Pilsner Malt", "amount": 7.0, "unit": "lb", "supplier": "Weyermann", "share": 80.0}
   - {"name": "Goldpils Vienna Malt", "amount": 1.0, "unit": "lb", "supplier": "Briess", "share": 11.4}
