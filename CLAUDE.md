@@ -27,6 +27,7 @@ Russ's homebrewing site, built with Astro. It's just a hobby: never add anything
 4. **Tasting:** from Russ's recording or transcript, write the body of the beer file: about 100 words first (the group's overall take), then `### Aroma`, `### Flavor`, and `### Presentation`. Set `tasting.state: "done"`, `tasting.date`, `tasting.tasters`, `tasting.quote`/`quoteBy`, and `tasting.nextTime`. Use only what was said; never invent a flavor note. Ask Russ before naming a friend or quoting them.
 5. **Older beers with no tasting:** set `tasting: {"state": "none"}`.
 6. **Gone:** set `status: "gone"`. Never delete a beer page.
+7. **Photos:** when Russ sends a photo to resize and compress, commit only the resized `.webp` version. Never commit the full-size original he sends, in any format.
 
 Change nothing that wasn't asked for. Never guess a date, a status, a measurement, or an IBU: leave it empty and ask.
 
