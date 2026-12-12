@@ -12,7 +12,7 @@ og: 1.047
 fg: 1.01
 abv: 4.9
 srm: 4.2
-ibu: null
+ibu: 32.2
 grains:
   - {"name": "Isaria 1924", "amount": 4.0, "unit": "lb", "supplier": "Weyermann", "share": 44.4}
   - {"name": "Pilsner Malt", "amount": 4.5, "unit": "lb", "supplier": "Weyermann", "share": 50.0}
