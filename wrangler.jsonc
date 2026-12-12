@@ -1,0 +1,11 @@
+// Cloudflare Workers setup. The build command (npm run build) builds the site
+// and its search index into dist/; `wrangler deploy` uploads dist/ as-is.
+// Having this file stops wrangler from re-configuring the project on its own.
+{
+  "name": "flatwaterbrewing",
+  "compatibility_date": "2026-12-12",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}

@@ -23,4 +23,4 @@ That turns a BeerTools Pro recipe into `src/content/beers/{year}/{beer-name}.md`
 
 ## Deploy
 
-Any static host works. On Cloudflare Pages: build command `npm run build`, output directory `dist`.
+The site deploys on Cloudflare Workers from the `main` branch. Build command: `npm run build`. Deploy command: `npx wrangler deploy`. `wrangler.jsonc` tells Cloudflare to upload `dist/` as a static site; don't add the `@astrojs/cloudflare` adapter, which moves the built pages and breaks the search index.
