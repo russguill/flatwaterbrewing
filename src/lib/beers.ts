@@ -52,6 +52,11 @@ export function formatShortDate(date: Date | null | undefined) {
   return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
 }
 
+// ABV shows one place after the decimal (7.19 → 7.2). The beer files keep BeerTools' full number.
+export function abv(value: number | null | undefined) {
+  return value ? value.toFixed(1) : null;
+}
+
 export function gravity(value: number | null | undefined) {
   return value ? value.toFixed(3) : null;
 }

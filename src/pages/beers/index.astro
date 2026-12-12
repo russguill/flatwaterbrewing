@@ -1,7 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import BeerCard from '../../components/BeerCard.astro';
-import { allBeers, years, styles, parts, beerUrl, styleUrl, formatShortDate } from '../../lib/beers';
+import { allBeers, years, styles, parts, beerUrl, styleUrl, formatShortDate, abv } from '../../lib/beers';
 
 const beers = await allBeers();
 const yearList = await years();
@@ -64,7 +64,7 @@ const onTap = beers.filter((b) => b.data.status === 'on-tap');
                 <th scope="row"><a href={beerUrl(b)}><strong>{b.data.name}</strong></a></th>
                 <td><a href={styleUrl(b.data.style)}>{b.data.style}</a></td>
                 <td class="mono" style="font-size: 15px">{formatShortDate(b.data.brewed)}, <a href={`/beers/${parts(b).year}/`}>{parts(b).year}</a></td>
-                <td class="num">{b.data.abv ? `${b.data.abv}%` : '—'}</td>
+                <td class="num">{b.data.abv ? `${abv(b.data.abv)}%` : '—'}</td>
               </tr>
             ))}
           </tbody>

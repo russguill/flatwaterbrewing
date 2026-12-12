@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import BeerArt from '../../../components/BeerArt.astro';
-import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, qty, styleUrl } from '../../../lib/beers';
+import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, abv, qty, styleUrl } from '../../../lib/beers';
 
 export async function getStaticPaths() {
   const beers = await allBeers();
@@ -17,7 +17,7 @@ const vintages = (await allBeers()).filter((b) => parts(b).slug === slug).sort((
 
 const stats = [
   // Until a beer is packaged, final gravity (and the alcohol worked out from it) is what BeerTools expects, not a final number.
-  { label: 'ABV', value: d.abv ? `${d.abv}%` : null, note: d.packaged ? null : 'expected' },
+  { label: 'ABV', value: d.abv ? `${abv(d.abv)}%` : null, note: d.packaged ? null : 'expected' },
   { label: 'OG', value: gravity(d.og), note: null },
   { label: 'FG', value: gravity(d.fg), note: d.packaged ? null : 'expected' },
   { label: 'SRM', value: d.srm ?? null, note: d.srmEstimated ? 'est.' : null },
@@ -234,7 +234,7 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
                     <tr>
                       <th scope="row" class="mono">{v.id === beer.id ? `${parts(v).year} ●` : <a href={beerUrl(v)}>{parts(v).year}</a>}</th>
                       <td>{v.data.approach ?? '—'}</td>
-                      <td class="num">{v.data.abv ? `${v.data.abv}%` : '—'}</td>
+                      <td class="num">{v.data.abv ? `${abv(v.data.abv)}%` : '—'}</td>
                     </tr>
                   ))}
                 </tbody>

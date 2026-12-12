@@ -1,6 +1,6 @@
 ---
 import type { Beer } from '../lib/beers';
-import { beerUrl, statusLabel, formatShortDate, parts } from '../lib/beers';
+import { beerUrl, statusLabel, formatShortDate, parts, abv } from '../lib/beers';
 import BeerArt from './BeerArt.astro';
 
 interface Props { beer: Beer; headingLevel?: 'h2' | 'h3'; index?: number }
@@ -17,7 +17,7 @@ const Heading = headingLevel;
     </div>
     <Heading class="card-title">{d.name}</Heading>
     <span class="card-meta">
-      Brewed {formatShortDate(d.brewed)}, {parts(beer).year}{d.abv ? ` · ${d.abv}% ABV` : ''}
+      Brewed {formatShortDate(d.brewed)}, {parts(beer).year}{d.abv ? ` · ${abv(d.abv)}% ABV` : ''}
     </span>
   </div>
 </a>
