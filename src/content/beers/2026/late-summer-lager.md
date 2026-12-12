@@ -4,7 +4,7 @@ recipeName: "2026 Late Summer Lager"
 style: "German Pils"
 styleGuide: "BJCP 2021 5D"
 brewed: "2026-07-18"
-packaged: null
+packaged: "2026-08-26"
 status: null
 batchGallons: 5.35
 boilMinutes: 90
@@ -35,7 +35,7 @@ water:
   - "Add 2.7 grams of CC and 4.3 grams of gypsum to sparge"
 updates:
   - {"text": "Day 8 - 1.013 - Moved to D-Rest"}
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->

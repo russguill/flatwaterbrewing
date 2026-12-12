@@ -5,7 +5,7 @@ version: "V1"
 style: "Märzen"
 styleGuide: "BJCP 2015 6A"
 brewed: "2026-08-22"
-packaged: null
+packaged: "2026-09-16"
 status: null
 batchGallons: 5.33
 boilMinutes: 90
@@ -33,7 +33,7 @@ water:
   - "Add 4.3 grams of CC, 1.3 grams gypsum, and 1 ml of lactic to mash"
   - "Add 6.0 grams of CC and 1.8 grams of gypsum to sparge"
 updates: []
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->

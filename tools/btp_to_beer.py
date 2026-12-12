@@ -110,6 +110,10 @@ def convert(path):
     brewed = text(root, "b:Date")
     year = brewed[:4]
     name, version = clean_name(recipe_name, year)
+    # When the file name and the recipe title disagree on the version, the file name wins.
+    from_file = re.search(r"[_\s-](V\d+)\.btp$", Path(path).name, re.I)
+    if from_file:
+        version = from_file.group(1).upper()
 
     grains, hops, other = [], [], []
     for g in root.findall("b:Ingredients/b:Grain", NS):

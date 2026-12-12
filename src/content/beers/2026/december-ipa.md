@@ -5,7 +5,7 @@ style: "American IPA"
 styleGuide: "BJCP 2021 21A"
 brewed: "2026-11-28"
 packaged: null
-status: null
+status: "fermenting"
 batchGallons: 5.57
 boilMinutes: 65
 og: 1.064
@@ -34,7 +34,8 @@ mash:
 water:
   - "Add 2.1 grams of CC, 4.7 grams of gypsum, and 2 ml of lactic to mash"
   - "Add 2.8 grams of CC and 6.3 grams of gypsum to sparge"
-updates: []
+updates: 
+  - {"text": "In secondary."}
 tasting: {"state": "pending"}
 ---
 

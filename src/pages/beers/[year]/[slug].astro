@@ -18,7 +18,7 @@ const vintages = (await allBeers()).filter((b) => parts(b).slug === slug).sort((
 const stats = [
   { label: 'ABV', value: d.abv ? `${d.abv}%` : null, note: d.abvMeasured ? null : 'est.' },
   { label: 'OG', value: gravity(d.og), note: null },
-  { label: 'FG', value: gravity(d.fg), note: d.packaged ? null : 'target' },
+  { label: 'FG', value: gravity(d.fg), note: d.abvMeasured ? null : 'target' },
   { label: 'SRM', value: d.srm ?? null, note: 'est.' },
   { label: 'IBU', value: d.ibu ?? null, note: null },
 ].filter((s) => s.value !== null);

@@ -5,7 +5,7 @@ version: "V2"
 style: "Altbier"
 styleGuide: "BJCP 2021 7B"
 brewed: "2026-11-07"
-packaged: null
+packaged: "2026-11-21"
 status: null
 batchGallons: 5.24
 boilMinutes: 90
@@ -34,7 +34,7 @@ water:
   - "Add 2.1 grams of CC, 2.5 grams of gypsum, and 0.5 ml lactic to mash"
   - "Add 3.3 grams of CC and 3.9 grams of gypsum to sparge"
 updates: []
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->
