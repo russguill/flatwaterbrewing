@@ -27,6 +27,11 @@ Russ's homebrewing site, built with Astro. It's just a hobby: never add anything
 4. **Tasting:** from Russ's recording or transcript, write the body of the beer file: about 100 words first (the group's overall take), then `### Aroma`, `### Flavor`, and `### Presentation`. Set `tasting.state: "done"`, `tasting.date`, `tasting.tasters`, `tasting.quote`/`quoteBy`, and `tasting.nextTime`. Use only what was said; never invent a flavor note. Ask Russ before naming a friend or quoting them.
 5. **Older beers with no tasting:** set `tasting: {"state": "none"}`.
 6. **Gone:** set `status: "gone"`. Never delete a beer page.
+7. **Photos:** Russ sends a phone photo (HEIC is fine) and says which beer it's for. If he doesn't say, ask; never guess.
+   - Run `tools/add_photo.sh path/to/photo.HEIC {year} {beer-name}`. It rotates the photo upright, crops it to a centered square, resizes it to 1040x1040, removes all metadata (including GPS location), and saves `public/photos/{year}/{beer-name}.webp`.
+   - If Russ says what to keep in frame, pass a fourth argument: `north`, `south`, `east`, `west`, or a corner like `northwest`. Default is `center`.
+   - Set `photo: "/photos/{year}/{beer-name}.webp"` in the beer file. The photo replaces the drawing on the beer page and its cards.
+   - Open the result and look at it before committing. If the glass is cut off, run it again with a different crop.
 
 Change nothing that wasn't asked for. Never guess a date, a status, a measurement, or an IBU: leave it empty and ask.
 
