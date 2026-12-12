@@ -5,15 +5,16 @@ version: "V1"
 style: "Märzen"
 styleGuide: "BJCP 2015 6A"
 brewed: "2026-08-22"
-packaged: null
+packaged: "2026-09-16"
 status: null
 batchGallons: 5.33
 boilMinutes: 90
 og: 1.06
 fg: 1.016
-abv: 5.8
-srm: 9.3
-ibu: null
+abv: 5.81
+srm: 9.31
+srmEstimated: false
+ibu: 21.6
 grains:
   - {"name": "Pilsner Malt", "amount": 14.0, "unit": "oz", "supplier": "Weyermann", "share": 7.7}
   - {"name": "Barke Munich Malt", "amount": 7.0, "unit": "lb", "supplier": "Weyermann", "share": 61.5}
@@ -33,7 +34,7 @@ water:
   - "Add 4.3 grams of CC, 1.3 grams gypsum, and 1 ml of lactic to mash"
   - "Add 6.0 grams of CC and 1.8 grams of gypsum to sparge"
 updates: []
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->

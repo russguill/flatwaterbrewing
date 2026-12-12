@@ -2,7 +2,15 @@
 """Turn a BeerTools Pro recipe (.btp) into a Flatwater beer page.
 
 Usage:
-    python3 tools/btp_to_beer.py path/to/recipe.btp [more.btp ...] [--out src/content/beers] [--force]
+    python3 tools/btp_to_beer.py recipe.btp [recipe.pdf] [more files ...] [--out src/content/beers] [--force]
+    python3 tools/btp_to_beer.py recipe.btp recipe.pdf --update-stats
+
+Give the BeerTools PDF export along with the .btp file when you have it. The .btp
+file holds the recipe; the PDF adds BeerTools' own bitterness (IBU), color (SRM),
+and alcohol, which the .btp file doesn't store. A PDF is matched to its .btp by the
+recipe title on its first line, so the two file names don't have to agree.
+
+--update-stats only refreshes ibu, srm, and abv on pages that already exist.
 
 Each recipe becomes src/content/beers/{year}/{beer-name}.md. The script only
 fills in what the file actually holds (recipe, planned gravities, brew date,
@@ -96,6 +104,24 @@ def parse_notes(notes):
     return mash, water, yeast, log, before
 
 
+def pdf_stats(pdf_path):
+    """Read the recipe title and BeerTools' calculated numbers from its PDF export."""
+    import shutil
+    import subprocess
+    if shutil.which("pdftotext"):
+        raw = subprocess.run(["pdftotext", "-layout", str(pdf_path), "-"], capture_output=True, text=True).stdout
+    else:
+        from pypdf import PdfReader  # pip install pypdf
+        raw = "\n".join(page.extract_text() or "" for page in PdfReader(str(pdf_path)).pages)
+    lines = [l.strip() for l in raw.splitlines() if l.strip()]
+    found = {"title": lines[0] if lines else ""}
+    for key, pattern in {"srm": r"Color:\s*([\d.]+)\s*SRM", "abv": r"Alcohol:\s*([\d.]+)%", "ibu": r"Bitterness:\s*([\d.]+)"}.items():
+        m = re.search(pattern, raw)
+        if m:
+            found[key] = float(m.group(1))
+    return found
+
+
 def morey_srm(grains, gallons):
     mcu = 0.0
     for g in grains:
@@ -104,12 +130,16 @@ def morey_srm(grains, gallons):
     return round(1.4922 * (mcu / gallons) ** 0.6859, 1) if gallons else None
 
 
-def convert(path):
+def convert(path, stats=None):
     root = ET.parse(path).getroot()
     recipe_name = text(root, "b:Name")
     brewed = text(root, "b:Date")
     year = brewed[:4]
     name, version = clean_name(recipe_name, year)
+    # When the file name and the recipe title disagree on the version, the file name wins.
+    from_file = re.search(r"[_\s-](V\d+)\.btp$", Path(path).name, re.I)
+    if from_file:
+        version = from_file.group(1).upper()
 
     grains, hops, other = [], [], []
     for g in root.findall("b:Ingredients/b:Grain", NS):
@@ -168,9 +198,10 @@ def convert(path):
         "boilMinutes": round(boil_hr * 60) if boil_hr else None,
         "og": round(og, 3) if og else None,
         "fg": round(fg, 3) if fg else None,
-        "abv": round((og - fg) * 131.25, 1) if og and fg else None,
-        "srm": srm,
-        "ibu": None,
+        "abv": stats["abv"] if stats and "abv" in stats else (round((og - fg) * 131.25, 1) if og and fg else None),
+        "srm": stats["srm"] if stats and "srm" in stats else srm,
+        "srmEstimated": not (stats and "srm" in stats),
+        "ibu": stats.get("ibu") if stats else None,
         "grains": grains,
         "hops": hops,
         "yeast": yeast,
@@ -199,22 +230,48 @@ def to_yaml(data):
 
 def main(argv):
     out = Path("src/content/beers")
-    force = "--force" in argv
-    files = [a for a in argv if not a.startswith("--") and a != str(out)]
     if "--out" in argv:
         out = Path(argv[argv.index("--out") + 1])
-        files = [f for f in files if f != str(out)]
-    for f in files:
-        year, slug, data = convert(f)
+    force = "--force" in argv
+    update_stats = "--update-stats" in argv
+    paths = [a for a in argv if not a.startswith("--") and a != str(out)]
+    btps = [p for p in paths if p.lower().endswith(".btp")]
+    pdfs = {pdf_stats(p)["title"]: pdf_stats(p) for p in paths if p.lower().endswith(".pdf")}
+
+    for f in btps:
+        recipe_name = text(ET.parse(f).getroot(), "b:Name")
+        stats = pdfs.get(recipe_name)
+        year, slug, data = convert(f, stats)
         target = out / year / f"{slug}.md"
+        note = "with PDF numbers" if stats else "no PDF: IBU empty, SRM estimated"
+
+        if update_stats:
+            if not target.exists():
+                print(f"skip   {target} (no page yet)")
+                continue
+            page = target.read_text()
+            for key in ("abv", "srm", "srmEstimated", "ibu"):
+                line = f"{key}: {json.dumps(data[key])}"
+                if re.search(rf"^{key}: .*$", page, re.M):
+                    page = re.sub(rf"^{key}: .*$", line, page, count=1, flags=re.M)
+                else:
+                    page = page.replace("\nibu:", f"\n{line}\nibu:", 1) if key != "ibu" else page
+            target.write_text(page)
+            print(f"stats  {target}  ({note})")
+            continue
+
         if target.exists() and not force:
-            print(f"skip   {target} (exists; use --force to replace)")
+            print(f"skip   {target} (exists; use --force to replace, or --update-stats)")
             continue
         target.parent.mkdir(parents=True, exist_ok=True)
         body = ("\n<!-- Tasting write-up goes here once the tasting session happens: "
                 "a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->\n")
         target.write_text(to_yaml(data) + body)
-        print(f"wrote  {target}  ({data['name']}, brewed {data['brewed']})")
+        print(f"wrote  {target}  ({data['name']}, brewed {data['brewed']}, {note})")
+
+    unmatched = set(pdfs) - {text(ET.parse(f).getroot(), "b:Name") for f in btps}
+    for title in unmatched:
+        print(f"note   PDF '{title}' matched no .btp file")
 
 
 if __name__ == "__main__":

@@ -10,9 +10,10 @@ batchGallons: 4.45
 boilMinutes: 75
 og: 1.076
 fg: 1.021
-abv: 7.1
-srm: 15.5
-ibu: null
+abv: 7.19
+srm: 15.52
+srmEstimated: false
+ibu: 41.7
 grains:
   - {"name": "Standard 2-Row", "amount": 11.0, "unit": "lb", "supplier": "Rahr", "share": 89.8}
   - {"name": "Victory Malt", "amount": 8.0, "unit": "oz", "supplier": "Briess", "share": 4.1}

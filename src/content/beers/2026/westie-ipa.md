@@ -1,19 +1,20 @@
 ---
 name: "Westie IPA"
 recipeName: "2026 Westie IPA V1"
-version: "V1"
+version: "V2"
 style: "American IPA"
 styleGuide: "BJCP 2021 21A"
 brewed: "2026-09-26"
-packaged: null
+packaged: "2026-10-15"
 status: null
 batchGallons: 5.45
 boilMinutes: 75
 og: 1.061
 fg: 1.011
-abv: 6.6
-srm: 6.9
-ibu: null
+abv: 6.58
+srm: 6.87
+srmEstimated: false
+ibu: 88.4
 grains:
   - {"name": "Standard 2-Row", "amount": 12.0, "unit": "lb", "supplier": "Rahr", "share": 91.4}
   - {"name": "Barke Munich Malt", "amount": 8.0, "unit": "oz", "supplier": "Weyermann", "share": 3.8}
@@ -32,7 +33,7 @@ water:
   - "Add 2.1 grams of CC, 4.7 grams of gypsum, and 2 ml of lactic to mash"
   - "Add 2.8 grams of CC and 6.3 grams of gypsum to sparge"
 updates: []
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->

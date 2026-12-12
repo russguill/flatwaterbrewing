@@ -25,8 +25,9 @@ const beers = defineCollection({
     og: z.number().nullable().optional(),
     fg: z.number().nullable().optional(),
     abv: z.number().nullable().optional(),
-    abvMeasured: z.boolean().default(false),
     srm: z.number().nullable().optional(),
+    // True only when the converter had no BeerTools PDF and worked SRM out itself.
+    srmEstimated: z.boolean().default(false),
     ibu: z.number().nullable().optional(),
     grains: z.array(z.object({ name: z.string(), supplier: z.string().optional(), share: z.number().nullable().optional(), ...amount })).default([]),
     hops: z.array(z.object({ name: z.string(), use: z.string(), minutes: z.number().optional(), alpha: z.string().optional(), ...amount })).default([]),

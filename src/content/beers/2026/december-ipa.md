@@ -5,14 +5,15 @@ style: "American IPA"
 styleGuide: "BJCP 2021 21A"
 brewed: "2026-11-28"
 packaged: null
-status: null
+status: "fermenting"
 batchGallons: 5.57
 boilMinutes: 65
 og: 1.064
 fg: 1.017
-abv: 6.1
-srm: 6.5
-ibu: null
+abv: 6.15
+srm: 6.49
+srmEstimated: false
+ibu: 74.3
 grains:
   - {"name": "Standard 2-Row", "amount": 12.5, "unit": "lb", "supplier": "Rahr", "share": 95.2}
   - {"name": "2-Row Caramel Malt 40L", "amount": 10.0, "unit": "oz", "supplier": "Briess", "share": 4.8}
@@ -34,7 +35,8 @@ mash:
 water:
   - "Add 2.1 grams of CC, 4.7 grams of gypsum, and 2 ml of lactic to mash"
   - "Add 2.8 grams of CC and 6.3 grams of gypsum to sparge"
-updates: []
+updates: 
+  - {"text": "In secondary."}
 tasting: {"state": "pending"}
 ---
 

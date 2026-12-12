@@ -4,15 +4,16 @@ recipeName: "2026 Fall Lager"
 style: "German Pils"
 styleGuide: "BJCP 2021 5D"
 brewed: "2026-10-03"
-packaged: null
+packaged: "2026-11-14"
 status: null
 batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
 fg: 1.01
-abv: 4.9
-srm: 5.0
-ibu: null
+abv: 4.86
+srm: 5.01
+srmEstimated: false
+ibu: 25.5
 grains:
   - {"name": "Pilsner Malt", "amount": 7.0, "unit": "lb", "supplier": "Weyermann", "share": 80.0}
   - {"name": "Goldpils Vienna Malt", "amount": 1.0, "unit": "lb", "supplier": "Briess", "share": 11.4}
@@ -31,7 +32,7 @@ water:
   - "Add 1.8 grams of CC, 1.8 grams of gypsum, and 1 ml of lactic to mash"
   - "Add 3.2 grams of CC and 3.2 grams of gypsum to sparge"
 updates: []
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->

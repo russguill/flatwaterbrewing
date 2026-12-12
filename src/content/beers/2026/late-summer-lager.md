@@ -4,15 +4,16 @@ recipeName: "2026 Late Summer Lager"
 style: "German Pils"
 styleGuide: "BJCP 2021 5D"
 brewed: "2026-07-18"
-packaged: null
+packaged: "2026-08-26"
 status: null
 batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
 fg: 1.01
-abv: 4.9
-srm: 4.2
-ibu: null
+abv: 4.89
+srm: 4.17
+srmEstimated: false
+ibu: 32.2
 grains:
   - {"name": "Isaria 1924", "amount": 4.0, "unit": "lb", "supplier": "Weyermann", "share": 44.4}
   - {"name": "Pilsner Malt", "amount": 4.5, "unit": "lb", "supplier": "Weyermann", "share": 50.0}
@@ -35,7 +36,7 @@ water:
   - "Add 2.7 grams of CC and 4.3 grams of gypsum to sparge"
 updates:
   - {"text": "Day 8 - 1.013 - Moved to D-Rest"}
-tasting: {"state": "pending"}
+tasting: {"state": "none"}
 ---
 
 <!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->
