@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import BeerCard from '../../components/BeerCard.astro';
+import { allBeers, years, parts, beerUrl, formatShortDate } from '../../lib/beers';
+
+const beers = await allBeers();
+const yearList = await years();
+const fermenting = beers.filter((b) => b.data.status === 'fermenting');
+const onTap = beers.filter((b) => b.data.status === 'on-tap');
+---
+<Base title="Beers" section="beers" description="Every beer brewed at Flatwater Brewing, by year.">
+  <section class="page-head">
+    <div class="wrap stack" style="gap: 14px; padding-block: 64px 80px">
+      <p class="eyebrow" style="color: var(--kettle)">Everything I’ve brewed</p>
+      <h1 class="display h1">Beers</h1>
+      <p class="lead" style="max-width: 640px">What’s on tap, what’s in the fermenter, and every batch that came before.</p>
+    </div>
+    <div class="water" aria-hidden="true" style="position: absolute; inset: auto 0 0 0; height: 44px; background: transparent"><i></i><i></i></div>
+  </section>
+
+  <div class="wrap stack" style="gap: 64px; padding-block: 48px 96px">
+    <nav aria-label="Browse by year" class="years">
+      <span class="eyebrow" style="color: var(--kettle)">By year</span>
+      {yearList.map((y) => <a href={`/beers/${y}/`} class="mono">{y}</a>)}
+    </nav>
+
+    {onTap.length > 0 && (
+      <section aria-labelledby="h-on-tap" class="stack" style="gap: 24px">
+        <h2 id="h-on-tap" class="display h3">On tap</h2>
+        <ul class="cards">{onTap.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+      </section>
+    )}
+
+    {fermenting.length > 0 && (
+      <section aria-labelledby="h-ferm" class="stack" style="gap: 24px">
+        <h2 id="h-ferm" class="display h3">In the fermenter</h2>
+        <ul class="cards">{fermenting.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+      </section>
+    )}
+
+    <section aria-labelledby="h-all" class="stack" style="gap: 20px">
+      <h2 id="h-all" class="display h3">Every batch</h2>
+      <div class="table-wrap">
+        <table class="data" style="min-width: 560px">
+          <thead>
+            <tr>
+              <th scope="col" style="width: 40%">Beer</th>
+              <th scope="col" style="width: 28%">Style</th>
+              <th scope="col" style="width: 18%">Brewed</th>
+              <th scope="col" class="num" style="width: 14%">ABV</th>
+            </tr>
+          </thead>
+          <tbody>
+            {beers.map((b) => (
+              <tr>
+                <th scope="row"><a href={beerUrl(b)}><strong>{b.data.name}</strong></a></th>
+                <td>{b.data.style}</td>
+                <td class="mono" style="font-size: 15px">{formatShortDate(b.data.brewed)}, <a href={`/beers/${parts(b).year}/`}>{parts(b).year}</a></td>
+                <td class="num">{b.data.abv ? `${b.data.abv}%` : '—'}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+</Base>
+
+<style>
+  .page-head { background: var(--sky); position: relative; overflow: hidden; }
+  .years { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; }
+  .years a { font-size: 17px; padding: 12px 4px; }
+</style>

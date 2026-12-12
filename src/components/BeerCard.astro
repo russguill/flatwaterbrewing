@@ -1,0 +1,23 @@
+---
+import type { Beer } from '../lib/beers';
+import { beerUrl, statusLabel, formatShortDate, parts } from '../lib/beers';
+import BeerArt from './BeerArt.astro';
+
+interface Props { beer: Beer; headingLevel?: 'h2' | 'h3' }
+const { beer, headingLevel = 'h3' } = Astro.props;
+const d = beer.data;
+const Heading = headingLevel;
+---
+<a class="card" href={beerUrl(beer)}>
+  {d.photo ? <img src={d.photo} alt="" style="height: 140px; width: 100%; object-fit: cover" /> : <BeerArt beer={beer} />}
+  <div class="card-body">
+    <div class="tags">
+      <span class="tag tag-style">{d.style}</span>
+      {d.status && <span class={`tag tag-${d.status}`}>{statusLabel[d.status]}</span>}
+    </div>
+    <Heading class="card-title">{d.name}</Heading>
+    <span class="card-meta">
+      Brewed {formatShortDate(d.brewed)}, {parts(beer).year}{d.abv ? ` · ${d.abv}% ABV` : ''}
+    </span>
+  </div>
+</a>

@@ -1,0 +1,221 @@
+#!/usr/bin/env python3
+"""Turn a BeerTools Pro recipe (.btp) into a Flatwater beer page.
+
+Usage:
+    python3 tools/btp_to_beer.py path/to/recipe.btp [more.btp ...] [--out src/content/beers] [--force]
+
+Each recipe becomes src/content/beers/{year}/{beer-name}.md. The script only
+fills in what the file actually holds (recipe, planned gravities, brew date,
+mash steps, water additions, yeast, and any log lines). Everything it can't
+know (packaged date, status, tasting notes, IBU) is left for a person to add.
+
+An existing page is never overwritten unless --force is given, because the
+page may already hold updates and tasting notes that aren't in the .btp file.
+"""
+import json
+import re
+import sys
+import unicodedata
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+NS = {"b": "http://www.beertools.com/btp"}
+
+# BeerTools Pro ingredient stages, as they appear in the files.
+STAGE_USE = {"0": "Mash", "1": "First wort", "2": "Boil", "3": "Whirlpool", "4": "Primary", "5": "Dry hop"}
+
+
+def text(el, path, default=""):
+    found = el.find(path, NS)
+    if found is None or found.text is None:
+        return default
+    return found.text.strip()
+
+
+def plain(name):
+    """Drop trademark symbols from ingredient names: 'Simcoe®' -> 'Simcoe'."""
+    return re.sub(r"\s*[®™]\s*", " ", name).replace("  ", " ").strip()
+
+
+def num(el, path):
+    """A <Text>/<Value>/<Unit> triple: returns (display text, value, unit)."""
+    node = el.find(path, NS)
+    if node is None:
+        return None, None, None
+    shown = text(node, "b:Text")
+    try:
+        value = float(text(node, "b:Value", "nan"))
+    except ValueError:
+        value = None
+    return shown, value, text(node, "b:Unit")
+
+
+def slugify(name):
+    s = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
+    s = re.sub(r"[^a-zA-Z0-9]+", "-", s).strip("-").lower()
+    return s
+
+
+def clean_name(recipe_name, year):
+    """'2026 Westie IPA V1' -> 'Westie IPA'. The year lives in the URL and the
+    version number is a note on the page, so neither goes in the name."""
+    name = re.sub(rf"^\s*{year}\s+", "", recipe_name).strip()
+    version = None
+    m = re.search(r"\s+(V\d+)$", name, re.I)
+    if m:
+        version = m.group(1).upper()
+        name = name[: m.start()].strip()
+    return name, version
+
+
+def ingredient_amount(el):
+    shown, value, unit = num(el, "b:Quantity")
+    return {"amount": float(shown) if shown and re.fullmatch(r"[\d.]+", shown) else value, "unit": unit}
+
+
+def parse_notes(notes):
+    """Split the free-text notes into mash steps, water additions, yeast, and log lines."""
+    before, _, after = notes.partition("——")
+    mash, water, yeast = [], [], None
+    for raw in before.splitlines():
+        line = raw.strip()
+        if not line or line.lower().startswith(("heat ", "follow")):
+            continue
+        temp = re.match(r"^(\d{2,3})\s*º\s*(?:for|-|–)?\s*(\d+)\s*min", line)
+        deco = re.search(r"decoction", line, re.I)
+        if temp:
+            mash.append({"temp": int(temp.group(1)), "minutes": int(temp.group(2))})
+        elif deco:
+            mins = re.search(r"(\d+)\s*min", line)
+            mash.append({"step": "Decoction", "minutes": int(mins.group(1)) if mins else None})
+        elif line.lower().startswith("add "):
+            water.append(line.rstrip("."))
+        else:
+            yeast = line  # the remaining line in these files is the yeast and generation
+    log = [l.strip() for l in after.splitlines() if l.strip()]
+    return mash, water, yeast, log, before
+
+
+def morey_srm(grains, gallons):
+    mcu = 0.0
+    for g in grains:
+        lb = g["amount"] / 16 if g["unit"] == "oz" else g["amount"]
+        mcu += lb * g["_lovibond"]
+    return round(1.4922 * (mcu / gallons) ** 0.6859, 1) if gallons else None
+
+
+def convert(path):
+    root = ET.parse(path).getroot()
+    recipe_name = text(root, "b:Name")
+    brewed = text(root, "b:Date")
+    year = brewed[:4]
+    name, version = clean_name(recipe_name, year)
+
+    grains, hops, other = [], [], []
+    for g in root.findall("b:Ingredients/b:Grain", NS):
+        item = {"name": plain(text(g, "b:Name")), **ingredient_amount(g)}
+        supplier = plain(text(g, "b:Supplier"))
+        if supplier:
+            item["supplier"] = supplier
+        _, lov, _ = num(g, "b:Color")
+        item["_lovibond"] = lov or 0
+        grains.append(item)
+    for h in root.findall("b:Ingredients/b:Hop", NS):
+        shown, _, unit = num(h, "b:Duration")
+        stage = text(h, "b:Stage")
+        item = {"name": plain(re.sub(r"\s*\(?\b20\d\d\)?$|\s*-\s*20\d\d$", "", text(h, "b:Name"))),
+                **ingredient_amount(h), "use": STAGE_USE.get(stage, "Boil")}
+        if shown and STAGE_USE.get(stage) != "Dry hop":
+            item["minutes"] = float(shown) if "." in shown else int(shown)
+        alpha = text(h, "b:Alpha/b:Text")
+        if alpha:
+            item["alpha"] = alpha
+        hops.append(item)
+    for s in root.findall("b:Ingredients/b:Special", NS):
+        shown, _, _ = num(s, "b:Duration")
+        stage = text(s, "b:Stage")
+        item = {"name": text(s, "b:Name"), **ingredient_amount(s), "use": STAGE_USE.get(stage, "Boil")}
+        if shown:
+            item["minutes"] = int(float(shown))
+        other.append(item)
+
+    _, og, _ = num(root, "b:OGReading")
+    _, fg, _ = num(root, "b:TGReading")
+    _, gallons, _ = num(root, "b:FinalVolume")
+    _, boil_hr, _ = num(root, "b:BoilDuration")
+    mash, water, yeast, log, _ = parse_notes(text(root, "b:Notes"))
+
+    srm = morey_srm(grains, gallons)
+    for g in grains:
+        del g["_lovibond"]
+    total_lb = sum(g["amount"] / 16 if g["unit"] == "oz" else g["amount"] for g in grains)
+    for g in grains:
+        lb = g["amount"] / 16 if g["unit"] == "oz" else g["amount"]
+        g["share"] = round(100 * lb / total_lb, 1) if total_lb else None
+
+    style = text(root, "b:Style/b:Subcategory") or text(root, "b:Style/b:Category")
+    data = {
+        "name": name,
+        "recipeName": recipe_name,
+        **({"version": version} if version else {}),
+        "style": style,
+        "styleGuide": " ".join(x for x in [text(root, "b:Style/b:Guide"),
+                                            text(root, "b:Style/b:CategoryNumber") + text(root, "b:Style/b:StyleLetter")] if x),
+        "brewed": brewed,
+        "packaged": None,
+        "status": None,
+        "batchGallons": round(gallons, 2) if gallons else None,
+        "boilMinutes": round(boil_hr * 60) if boil_hr else None,
+        "og": round(og, 3) if og else None,
+        "fg": round(fg, 3) if fg else None,
+        "abv": round((og - fg) * 131.25, 1) if og and fg else None,
+        "srm": srm,
+        "ibu": None,
+        "grains": grains,
+        "hops": hops,
+        "yeast": yeast,
+        "other": other,
+        "mash": mash,
+        "water": water,
+        "updates": [{"text": l} for l in log],
+        "tasting": {"state": "pending"},
+    }
+    return year, slugify(name), data
+
+
+def to_yaml(data):
+    """Frontmatter as YAML. JSON values are valid YAML, which keeps this dependency-free."""
+    lines = ["---"]
+    for key, value in data.items():
+        if isinstance(value, list) and value:
+            lines.append(f"{key}:")
+            for item in value:
+                lines.append(f"  - {json.dumps(item, ensure_ascii=False)}")
+        else:
+            lines.append(f"{key}: {json.dumps(value, ensure_ascii=False)}")
+    lines.append("---")
+    return "\n".join(lines) + "\n"
+
+
+def main(argv):
+    out = Path("src/content/beers")
+    force = "--force" in argv
+    files = [a for a in argv if not a.startswith("--") and a != str(out)]
+    if "--out" in argv:
+        out = Path(argv[argv.index("--out") + 1])
+        files = [f for f in files if f != str(out)]
+    for f in files:
+        year, slug, data = convert(f)
+        target = out / year / f"{slug}.md"
+        if target.exists() and not force:
+            print(f"skip   {target} (exists; use --force to replace)")
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        body = ("\n<!-- Tasting write-up goes here once the tasting session happens: "
+                "a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->\n")
+        target.write_text(to_yaml(data) + body)
+        print(f"wrote  {target}  ({data['name']}, brewed {data['brewed']})")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="About" section="about" searchable description="About Flatwater Brewing, a homebrew hobby in Lincoln, Nebraska.">
+  <section class="wrap intro">
+    <!-- Swap in a portrait: put the photo in public/ and replace this block with an <img>. -->
+    <div class="portrait" aria-hidden="true">
+      <span class="sun"></span>
+    </div>
+    <div class="stack" style="gap: 20px; flex: 1 1 440px; min-width: 0">
+      <p class="eyebrow">About</p>
+      <h1 class="display" style="font-size: clamp(36px, 5vw, 60px)">A homebrewer in Lincoln</h1>
+      <p class="lead">I brew at home in Lincoln, Nebraska. This site keeps track of every batch: what went in, how it went, and what my friends and I thought of it.</p>
+    </div>
+  </section>
+
+  <div class="water" aria-hidden="true" style="height: 72px"><i style="height: 12px"></i><i style="height: 12px"></i></div>
+
+  <section class="wrap section facts">
+    <div class="fact" style="border-color: var(--rust)">
+      <h2 class="display h3">The name</h2>
+      <p>Nebraska takes its name from Otoe and Omaha words for “flat water,” the old name for the Platte River. Flatwater is a nod to where this beer is made.</p>
+    </div>
+    <div class="fact" style="border-color: var(--sun)">
+      <h2 class="display h3">The logo</h2>
+      <p>A sun over flat water, designed for the brewery years ago. It’s where the colors on this site come from.</p>
+    </div>
+    <div class="fact" style="border-color: var(--sky)">
+      <h2 class="display h3">The tasting notes</h2>
+      <p>Each new beer gets poured for a few friends while we record the conversation. The write-up on each beer page is drafted from that recording, then edited by me.</p>
+    </div>
+  </section>
+
+  <section class="wrap" aria-labelledby="hobby" style="padding-bottom: 96px">
+    <div class="hobby on-dark">
+      <span class="hobby-sun" aria-hidden="true"></span>
+      <div class="stack" style="gap: 12px; flex: 1 1 420px; min-width: 0">
+        <h2 id="hobby" class="display h3">A hobby, not a business</h2>
+        <p style="margin: 0">I’m a homebrewer. Flatwater Brewing is the name I brew under, not a company. None of the beer on this site is for sale, and there’s no taproom, store, or shipping. It’s brewed at home in small batches and shared with friends.</p>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .intro { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; padding-block: 64px 72px; }
+  .portrait { flex: 1 1 280px; max-width: 400px; aspect-ratio: 4 / 5; border-radius: 24px; background: var(--cream); position: relative; overflow: hidden; }
+  .portrait .sun { position: absolute; left: 20%; right: 20%; bottom: 0; aspect-ratio: 2 / 1; background: var(--sun); border-radius: 999px 999px 0 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 48px 56px; }
+  .fact { border-top: 3px solid; padding-top: 18px; }
+  .fact p { margin: 12px 0 0; line-height: 1.65; }
+  .hobby { display: flex; flex-wrap: wrap; gap: 20px 40px; align-items: flex-start; padding: 32px; background: var(--kettle); color: var(--cream); border-radius: var(--radius); }
+  .hobby-sun { flex: none; width: 72px; height: 36px; margin-top: 6px; background: var(--sun); border-radius: 36px 36px 0 0; }
+</style>

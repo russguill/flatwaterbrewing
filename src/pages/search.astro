@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Search" section="search" description="Search every beer brewed at Flatwater Brewing.">
+  <link slot="head" rel="stylesheet" href="/pagefind/pagefind-ui.css" />
+  <div class="wrap stack" style="gap: 28px; padding-block: 56px 96px">
+    <h1 class="display" style="font-size: clamp(36px, 5vw, 56px)">Search</h1>
+    <p class="muted" style="margin: 0">Search beers by name, style, malt, hop, or yeast.</p>
+    <div id="search"></div>
+    <noscript><p>Search needs JavaScript. You can also browse <a href="/beers/">every beer</a>.</p></noscript>
+  </div>
+</Base>
+
+<script is:inline src="/pagefind/pagefind-ui.js"></script>
+<script is:inline>
+  window.addEventListener('DOMContentLoaded', () => {
+    if (!window.PagefindUI) {
+      document.getElementById('search').innerHTML = '<p>Search is built when the site is built, so it isn’t available in development. Browse <a href="/beers/">every beer</a> instead.</p>';
+      return;
+    }
+    new window.PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false,
+      translations: { placeholder: 'Try “saison” or “Citra”' } });
+  });
+</script>
+
+<style is:global>
+  #search {
+    --pagefind-ui-scale: 1;
+    --pagefind-ui-primary: #8f3e1a;
+    --pagefind-ui-text: #2b1b12;
+    --pagefind-ui-background: #ffffff;
+    --pagefind-ui-border: #2b1b12;
+    --pagefind-ui-tag: #efe3c4;
+    --pagefind-ui-border-width: 2px;
+    --pagefind-ui-border-radius: 16px;
+    --pagefind-ui-font: 'Source Serif 4', Georgia, serif;
+  }
+  #search .pagefind-ui__search-input { border-radius: 999px; font-size: 18px; }
+  #search .pagefind-ui__result-link { font-family: 'Archivo', sans-serif; font-stretch: 112%; font-weight: 700; color: #2b1b12; }
+  #search mark { background: #f1b605; color: #2b1b12; }
+</style>

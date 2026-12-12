@@ -1,0 +1,60 @@
+---
+import Base from '../layouts/Base.astro';
+import BeerCard from '../components/BeerCard.astro';
+import { allBeers } from '../lib/beers';
+
+const beers = await allBeers();
+const onTap = beers.filter((b) => b.data.status === 'on-tap');
+const recent = beers.slice(0, 3);
+---
+<Base>
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <p class="hero-place">Lincoln, Nebraska</p>
+      <h1 id="hero-title" class="display h1 hero-title">Small batches from the flat water state</h1>
+      <p class="hero-lead">Homebrewed beer, with notes on how each batch came together.</p>
+      <div class="hero-actions">
+        <a class="btn btn-sun" href="/beers/">See the beers</a>
+        <a class="btn btn-cream" href="/about/">About the brewery</a>
+      </div>
+      <div class="hero-sun" aria-hidden="true"></div>
+    </div>
+    <div class="water hero-water" aria-hidden="true"><i></i><i></i><i></i></div>
+  </section>
+
+  {onTap.length > 0 && (
+    <section class="section wrap" aria-labelledby="on-tap">
+      <div class="section-head">
+        <div class="stack" style="gap: 10px">
+          <p class="eyebrow">The lineup</p>
+          <h2 id="on-tap" class="display h2">On tap now</h2>
+        </div>
+      </div>
+      <ul class="cards">{onTap.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+    </section>
+  )}
+
+  <section class="section wrap" aria-labelledby="recent">
+    <div class="section-head">
+      <div class="stack" style="gap: 10px">
+        <p class="eyebrow">Off the brew stand</p>
+        <h2 id="recent" class="display h2">Recent batches</h2>
+      </div>
+      <a href="/beers/" class="mono" style="padding: 12px 0">All beers →</a>
+    </div>
+    <ul class="cards">{recent.map((b) => <li><BeerCard beer={b} /></li>)}</ul>
+  </section>
+</Base>
+
+<style>
+  .hero { background: var(--rust); color: var(--paper); overflow: hidden; }
+  .hero-inner { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding-top: 88px; }
+  .hero-place { margin: 0; font-family: var(--mono); font-weight: 500; font-size: 15px; letter-spacing: 0.14em; text-transform: uppercase;
+    background: var(--kettle); color: var(--cream); padding: 7px 16px; border-radius: 999px; }
+  .hero-title { max-width: 14ch; color: var(--paper); }
+  .hero-lead { margin: 0; font-size: 24px; line-height: 1.45; max-width: 34ch; }
+  .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; padding-top: 6px; }
+  .hero-sun { width: min(440px, 80%); aspect-ratio: 2 / 1; background: var(--sun); border-radius: 999px 999px 0 0; margin-top: 40px; }
+  .hero-water { height: 150px; }
+  .hero-water i { height: 18px; }
+</style>

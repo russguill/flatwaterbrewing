@@ -1,0 +1,299 @@
+---
+import { render } from 'astro:content';
+import Base from '../../../layouts/Base.astro';
+import BeerArt from '../../../components/BeerArt.astro';
+import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, qty } from '../../../lib/beers';
+
+export async function getStaticPaths() {
+  const beers = await allBeers();
+  return beers.map((beer) => ({ params: parts(beer), props: { beer } }));
+}
+
+const { beer } = Astro.props;
+const d = beer.data;
+const { year, slug } = parts(beer);
+const { Content } = await render(beer);
+const vintages = (await allBeers()).filter((b) => parts(b).slug === slug).sort((a, b) => parts(b).year.localeCompare(parts(a).year));
+
+const stats = [
+  { label: 'ABV', value: d.abv ? `${d.abv}%` : null, note: d.abvMeasured ? null : 'est.' },
+  { label: 'OG', value: gravity(d.og), note: null },
+  { label: 'FG', value: gravity(d.fg), note: d.packaged ? null : 'target' },
+  { label: 'SRM', value: d.srm ?? null, note: 'est.' },
+  { label: 'IBU', value: d.ibu ?? null, note: null },
+].filter((s) => s.value !== null);
+
+const fermenting = d.status === 'fermenting';
+const tasting = d.tasting;
+const updates = [
+  ...d.updates.map((u) => ({ ...u, kind: 'Update' })).reverse(),
+  { date: d.brewed, label: undefined, text: `Brew day.${d.og ? ` OG ${gravity(d.og)}.` : ''}${d.yeast ? ` Yeast: ${d.yeast}.` : ''}`, kind: 'Brewed' },
+];
+if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Packaged.', kind: 'Packaged' });
+---
+<Base title={`${d.name} (${year})`} section="beers" searchable description={`${d.name}, a ${d.style} brewed ${formatDate(d.brewed)} at Flatwater Brewing.`}>
+  <article>
+    <div class="wrap" style="padding-top: 40px">
+      <nav aria-label="Breadcrumb" class="mono crumbs" data-pagefind-ignore>
+        <a href="/beers/">Beers</a> / <a href={`/beers/${year}/`}>{year}</a> / <span aria-current="page">{d.name}</span>
+      </nav>
+
+      <section class="hero">
+        {d.photo
+          ? <img class="hero-art" src={d.photo} alt={`A glass of ${d.name}`} width="520" height="520" />
+          : <BeerArt beer={beer} class="hero-art" />}
+        <div class="stack hero-text">
+          <div class="tags">
+            <span class="tag tag-style" data-pagefind-filter="style">{d.style}</span>
+            {d.status && <span class={`tag tag-${d.status}`}>{statusLabel[d.status]}</span>}
+          </div>
+          <h1 class="display" style="font-size: clamp(38px, 5vw, 64px)" data-pagefind-meta="title">{d.name}</h1>
+          <span hidden data-pagefind-filter="year">{year}</span>
+          {d.description && <p class="lead">{d.description}</p>}
+          {d.approach && <p class="lead" style="color: var(--bark)">{d.approach}</p>}
+
+          {stats.length > 0 && (
+            <dl class="stats">
+              {stats.map((s) => (
+                <div class="stat">
+                  <dt class="mono">{s.label}{s.note && <span class="note"> {s.note}</span>}</dt>
+                  <dd class="mono">{s.value}</dd>
+                </div>
+              ))}
+            </dl>
+          )}
+
+          <p class="mono dates">
+            Brewed {formatDate(d.brewed)}{d.packaged ? ` · Packaged ${formatDate(d.packaged)}` : ''}{d.version ? ` · Recipe ${d.version}` : ''}
+          </p>
+
+          {fermenting && (
+            <ol class="progress" aria-label="Progress">
+              <li class="done"><span class="bar"></span><strong>Brewed</strong><span class="mono">{formatShortDate(d.brewed)}</span></li>
+              <li class="now" aria-current="step"><span class="bar"></span><strong>Fermenting</strong><span class="mono">Now</span></li>
+              <li><span class="bar"></span><strong>Packaged</strong><span class="mono">Next</span></li>
+              <li><span class="bar"></span><strong>Tasted</strong><span class="mono">Later</span></li>
+            </ol>
+          )}
+
+          {vintages.length > 1 && (
+            <nav aria-label="Other years of this beer" class="vintages" data-pagefind-ignore>
+              <span class="eyebrow" style="color: var(--kettle); font-size: 13px">Vintages</span>
+              {vintages.map((v) => (
+                <a href={beerUrl(v)} aria-current={v.id === beer.id ? 'page' : undefined}>{parts(v).year}</a>
+              ))}
+            </nav>
+          )}
+        </div>
+      </section>
+    </div>
+
+    <section class="wrap section" aria-labelledby="recipe">
+      <div class="section-head" style="margin-bottom: 24px">
+        <h2 id="recipe" class="display h2">The recipe</h2>
+        <span class="mono muted" style="font-size: 14px">
+          {[d.batchGallons && `${d.batchGallons} gal`, d.boilMinutes && `${d.boilMinutes} min boil`].filter(Boolean).join(' · ')}
+        </span>
+      </div>
+      <div class="recipe-grid">
+        {d.grains.length > 0 && (
+          <div class="stack" style="gap: 10px">
+            <h3 class="eyebrow">Grain bill</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th scope="col" style="width: 58%">Malt</th><th scope="col" class="num" style="width: 22%">Amount</th><th scope="col" class="num" style="width: 20%">Share</th></tr></thead>
+                <tbody>
+                  {d.grains.map((g) => (
+                    <tr>
+                      <th scope="row">{g.name}{g.supplier && <span class="muted" style="font-size: 15px"> · {g.supplier}</span>}</th>
+                      <td class="num">{qty(g.amount, g.unit)}</td>
+                      <td class="num">{g.share != null ? `${g.share}%` : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+        {d.hops.length > 0 && (
+          <div class="stack" style="gap: 10px">
+            <h3 class="eyebrow">Hops</h3>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th scope="col" style="width: 44%">Hop</th><th scope="col" class="num" style="width: 18%">Amount</th><th scope="col" style="width: 38%">When</th></tr></thead>
+                <tbody>
+                  {d.hops.map((h) => (
+                    <tr>
+                      <th scope="row">{h.name}{h.alpha && <span class="muted" style="font-size: 15px"> · {h.alpha} AA</span>}</th>
+                      <td class="num">{qty(h.amount, h.unit)}</td>
+                      <td>{h.use}{h.minutes != null ? `, ${h.minutes} min` : ''}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        )}
+      </div>
+
+      <div class="recipe-notes">
+        {d.yeast && (
+          <div class="note-block">
+            <h3 class="eyebrow">Yeast</h3>
+            <p>{d.yeast}</p>
+          </div>
+        )}
+        {d.mash.length > 0 && (
+          <div class="note-block">
+            <h3 class="eyebrow">Mash</h3>
+            <ol class="plain">
+              {d.mash.map((m) => <li>{m.temp ? `${m.temp}°F` : m.step}{m.minutes ? ` for ${m.minutes} min` : ''}</li>)}
+            </ol>
+          </div>
+        )}
+        {(d.water.length > 0 || d.other.length > 0) && (
+          <div class="note-block">
+            <h3 class="eyebrow">Water and extras</h3>
+            <ul class="plain">
+              {d.water.map((w) => <li>{w.replace(/\bCC\b/g, 'calcium chloride')}.</li>)}
+              {d.other.map((o) => <li>{o.name}: {qty(o.amount, o.unit)}{o.use ? `, ${o.use.toLowerCase()}` : ''}{o.minutes ? ` at ${o.minutes} min` : ''}.</li>)}
+            </ul>
+          </div>
+        )}
+      </div>
+    </section>
+
+    {tasting.state !== 'none' ? (
+      <section class="band-cream" aria-labelledby="tasting">
+        <div class="wrap section stack" style="gap: 28px">
+          <div class="stack" style="gap: 10px">
+            {tasting.state === 'done' && tasting.date && <p class="mono" style="margin: 0; font-size: 14px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ember)">Tasting session · {formatDate(tasting.date)}</p>}
+            <h2 id="tasting" class="display h2">{tasting.state === 'done' ? 'What we thought' : 'Tasting notes'}</h2>
+            {tasting.state === 'done' && tasting.tasters.length > 0 && (
+              <p class="muted" style="margin: 0">Around the table: {new Intl.ListFormat('en', { type: 'conjunction' }).format([...tasting.tasters, 'me'])}. Written up from a recording of the conversation.</p>
+            )}
+          </div>
+
+          {tasting.state === 'done' ? (
+            <div class="tasting">
+              <div class="prose"><Content /></div>
+              <aside class="stack" style="gap: 20px">
+                {tasting.quote && (
+                  <figure class="quote on-dark">
+                    <span class="quote-sun" aria-hidden="true"></span>
+                    <blockquote>“{tasting.quote}”</blockquote>
+                    {tasting.quoteBy && <figcaption class="mono">— {tasting.quoteBy}</figcaption>}
+                  </figure>
+                )}
+                {tasting.nextTime.length > 0 && (
+                  <div class="next">
+                    <h3 class="eyebrow" style="color: var(--kettle)">Try next time</h3>
+                    <ul>{tasting.nextTime.map((n) => <li>{n}</li>)}</ul>
+                  </div>
+                )}
+              </aside>
+            </div>
+          ) : (
+            <p class="placeholder">
+              {d.packaged
+                ? `Packaged ${formatDate(d.packaged)}. Tasting session to come.`
+                : 'Tasting notes will land here once this one is packaged and we’ve sat down with it.'}
+            </p>
+          )}
+        </div>
+      </section>
+    ) : (
+      <div class="wrap"><p class="no-notes">Brewed before we started keeping tasting notes.</p></div>
+    )}
+
+    <section class="wrap section bottom" aria-label="Updates and vintages" data-pagefind-ignore>
+      <div class="stack" style="gap: 16px">
+        <h2 class="display h3">Updates</h2>
+        <ol class="updates">
+          {updates.map((u) => (
+            <li>
+              <span class={`dot dot-${u.kind.toLowerCase()}`} aria-hidden="true"></span>
+              <div class="stack" style="gap: 2px">
+                <span class="label">{[u.date && formatShortDate(u.date), u.label, u.kind].filter(Boolean).join(' · ')}</span>
+                <span>{u.text}</span>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </div>
+      <div class="stack" style="gap: 16px">
+        {vintages.length > 1 && (
+          <>
+            <h2 class="display h3">Every vintage</h2>
+            <div class="table-wrap">
+              <table class="data">
+                <thead><tr><th scope="col" style="width: 22%">Year</th><th scope="col" style="width: 58%">The approach</th><th scope="col" class="num" style="width: 20%">ABV</th></tr></thead>
+                <tbody>
+                  {vintages.map((v) => (
+                    <tr>
+                      <th scope="row" class="mono">{v.id === beer.id ? `${parts(v).year} ●` : <a href={beerUrl(v)}>{parts(v).year}</a>}</th>
+                      <td>{v.data.approach ?? '—'}</td>
+                      <td class="num">{v.data.abv ? `${v.data.abv}%` : '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </>
+        )}
+        <a href={`/beers/${year}/`} class="back">← All {year} beers</a>
+      </div>
+    </section>
+  </article>
+</Base>
+
+<style>
+  .crumbs { font-size: 14px; color: var(--malt); margin-bottom: 32px; }
+  .crumbs a { display: inline-block; padding: 6px 0; }
+  .hero { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: center; }
+  .hero :global(.hero-art) { flex: 1 1 320px; max-width: 520px; aspect-ratio: 1 / 1; border-radius: 24px; object-fit: cover; }
+  .hero-text { flex: 1 1 420px; min-width: 0; gap: 20px; }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 10px; margin: 0; }
+  .stat { background: var(--cream); border-radius: 12px; padding: 12px 16px; }
+  .stat dt { font-size: 12px; letter-spacing: 0.1em; color: var(--malt); }
+  .stat .note { text-transform: lowercase; letter-spacing: 0.04em; }
+  .stat dd { margin: 2px 0 0; font-size: 20px; font-weight: 500; }
+  .dates { margin: 0; font-size: 14px; color: var(--malt); }
+  .progress { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 14px 8px; }
+  .progress li { display: flex; flex-direction: column; gap: 6px; font-size: 15px; color: var(--malt); }
+  .progress .bar { height: 10px; border-radius: 999px; background: var(--rule); }
+  .progress .done .bar { background: var(--rust); }
+  .progress .now .bar { background: var(--sun); }
+  .progress .done, .progress .now { color: var(--kettle); }
+  .progress .mono { font-size: 13px; color: var(--malt); }
+  .vintages { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+  .vintages a { font-family: var(--mono); font-size: 15px; color: var(--kettle); border: 2px solid var(--kettle); text-decoration: none; padding: 11px 16px; border-radius: 999px; }
+  .vintages a[aria-current] { background: var(--kettle); color: var(--paper); }
+  .recipe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 32px 48px; }
+  .recipe-notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 24px 48px; margin-top: 40px; }
+  .note-block { border-top: 2px solid var(--kettle); padding-top: 14px; }
+  .note-block p, .note-block ol, .note-block ul { margin: 8px 0 0; }
+  .plain { padding-left: 20px; }
+  .plain li { margin-bottom: 4px; }
+  .placeholder { margin: 0; padding: 24px 28px; border: 2px dashed var(--malt); border-radius: var(--radius); max-width: 720px; color: var(--bark); }
+  .no-notes { margin: 0; padding: 32px 0 0; font-style: italic; color: var(--malt); }
+  .tasting { display: flex; flex-wrap: wrap; gap: 40px 64px; align-items: flex-start; }
+  .prose { flex: 3 1 480px; min-width: 0; max-width: 720px; }
+  .prose :global(p:first-child) { font-size: 21px; }
+  .prose :global(h3) { font-family: var(--display); font-stretch: 125%; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; border-top: 3px solid var(--sun); padding-top: 16px; margin: 32px 0 8px; }
+  .prose :global(h3 + p) { color: var(--bark); }
+  .tasting aside { flex: 2 1 280px; min-width: 0; }
+  .quote { margin: 0; padding: 28px; background: var(--kettle); color: var(--cream); border-radius: var(--radius); display: flex; flex-direction: column; gap: 14px; }
+  .quote-sun { width: 56px; height: 28px; background: var(--sun); border-radius: 28px 28px 0 0; }
+  .quote blockquote { margin: 0; font-size: 24px; line-height: 1.4; }
+  .quote figcaption { font-size: 14px; color: var(--rule); }
+  .next { padding: 24px 28px; background: var(--sky); border-radius: var(--radius); }
+  .next ul { margin: 12px 0 0; padding-left: 20px; }
+  .bottom { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(380px, 100%), 1fr)); gap: 48px 72px; }
+  .updates { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--kettle); }
+  .updates li { display: flex; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--rule); }
+  .dot { width: 12px; height: 12px; margin-top: 8px; border-radius: 999px; flex: none; background: var(--rule); }
+  .dot-brewed { background: var(--sun); }
+  .dot-packaged { background: var(--rust); }
+  .back { font-family: var(--display); font-stretch: 112%; font-weight: 700; font-size: 16px; padding: 12px 0; align-self: flex-start; }
+</style>

@@ -1,0 +1,53 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+
+export type Beer = CollectionEntry<'beers'>;
+
+/** "2026/westie-ipa" -> { year: "2026", slug: "westie-ipa" } */
+export function parts(beer: Beer) {
+  const [year, slug] = beer.id.split('/');
+  return { year, slug };
+}
+
+export function beerUrl(beer: Beer) {
+  const { year, slug } = parts(beer);
+  return `/beers/${year}/${slug}/`;
+}
+
+/** All beers, newest brew day first. */
+export async function allBeers() {
+  const beers = await getCollection('beers');
+  return beers.sort((a, b) => b.data.brewed.valueOf() - a.data.brewed.valueOf());
+}
+
+export async function years() {
+  const beers = await allBeers();
+  return [...new Set(beers.map((b) => parts(b).year))].sort().reverse();
+}
+
+export const statusLabel = { fermenting: 'Fermenting', 'on-tap': 'On tap', gone: 'Gone' } as const;
+
+export function formatDate(date: Date | null | undefined) {
+  if (!date) return null;
+  return date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
+}
+
+export function formatShortDate(date: Date | null | undefined) {
+  if (!date) return null;
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+}
+
+export function gravity(value: number | null | undefined) {
+  return value ? value.toFixed(3) : null;
+}
+
+export function qty(amount: number, unit: string) {
+  const n = Number.isInteger(amount) ? String(amount) : String(Number(amount.toFixed(2)));
+  return `${n} ${unit}`;
+}
+
+/** Picks one of the sunset drawings for a beer, so neighbouring cards differ. */
+export function artVariant(beer: Beer) {
+  let h = 0;
+  for (const c of beer.id) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h % 3;
+}

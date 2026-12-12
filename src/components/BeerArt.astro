@@ -1,0 +1,15 @@
+---
+// The sunset-over-water drawing used in place of a beer photo. Decorative only.
+import type { Beer } from '../lib/beers';
+import { artVariant } from '../lib/beers';
+
+interface Props { beer: Beer; class?: string; style?: string }
+const { beer, class: cls = '', style } = Astro.props;
+const v = artVariant(beer);
+---
+<div class={`art art-${v} ${cls}`} style={style} aria-hidden="true">
+  <span class="sun"></span>
+  <span class="lake"></span>
+  <span class="line a"></span>
+  <span class="line b"></span>
+</div>
