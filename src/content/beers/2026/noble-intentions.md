@@ -2,6 +2,7 @@
 name: "Noble Intentions"
 recipeName: "2026 Noble Intentions"
 style: "German Pils"
+styleGuide: "BJCP 5D"
 description: "Brewed for Kegs for the Cure 2026."
 brewed: "2026-04-25"
 packaged: "2026-06-03"

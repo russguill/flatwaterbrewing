@@ -3,6 +3,7 @@ name: "Kolsch"
 recipeName: "2026 Kolsch V3"
 version: "V3"
 style: "Kölsch"
+styleGuide: "BJCP 5B"
 brewed: null
 packaged: null
 status: "gone"

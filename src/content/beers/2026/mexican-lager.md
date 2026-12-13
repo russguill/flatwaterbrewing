@@ -3,6 +3,7 @@ name: "Mexican Lager"
 recipeName: "2026 Mexican Lager V1"
 version: "V1"
 style: "International Pale Lager"
+styleGuide: "BJCP 2A"
 brewed: null
 packaged: null
 status: "gone"

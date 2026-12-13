@@ -3,6 +3,7 @@ name: "A Few Small Beers IPA"
 recipeName: "2026 A Few Small Beers IPA V1"
 version: "V1"
 style: "Specialty IPA"
+styleGuide: "BJCP 21B"
 brewed: null
 packaged: null
 status: "gone"

@@ -2,6 +2,7 @@
 name: "Marzen"
 recipeName: "2025 Marzen"
 style: "Märzen"
+styleGuide: "BJCP 6A"
 brewed: null
 packaged: null
 status: "gone"

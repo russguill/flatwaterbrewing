@@ -3,6 +3,7 @@ name: "Scottish"
 recipeName: "2025 Scottish V1"
 version: "V1"
 style: "Scottish Export"
+styleGuide: "BJCP 14C"
 brewed: null
 packaged: null
 status: "gone"

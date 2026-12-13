@@ -3,6 +3,7 @@ name: "Schwarzbier"
 recipeName: "2026 Schwarzbier V1"
 version: "V1"
 style: "Schwarzbier"
+styleGuide: "BJCP 8B"
 brewed: null
 packaged: null
 status: "gone"

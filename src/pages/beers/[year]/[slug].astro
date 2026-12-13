@@ -15,11 +15,12 @@ const { year, slug } = parts(beer);
 const { Content } = await render(beer);
 const vintages = (await allBeers()).filter((b) => parts(b).slug === slug).sort((a, b) => parts(b).year.localeCompare(parts(a).year));
 
+const final = d.packaged || d.status === 'gone';
 const stats = [
-  // Until a beer is packaged, final gravity (and the alcohol worked out from it) is what BeerTools expects, not a final number.
-  { label: 'ABV', value: d.abv ? `${abv(d.abv)}%` : null, note: d.packaged ? null : 'expected' },
+  // Until a beer is packaged or gone, final gravity (and the alcohol worked out from it) is what BeerTools expects.
+  { label: 'ABV', value: d.abv ? `${abv(d.abv)}%` : null, note: final ? null : 'expected' },
   { label: 'OG', value: gravity(d.og), note: null },
-  { label: 'FG', value: gravity(d.fg), note: d.packaged ? null : 'expected' },
+  { label: 'FG', value: gravity(d.fg), note: final ? null : 'expected' },
   { label: 'SRM', value: d.srm ?? null, note: d.srmEstimated ? 'est.' : null },
   { label: 'IBU', value: d.ibu ?? null, note: null },
 ].filter((s) => s.value !== null);
