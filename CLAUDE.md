@@ -28,12 +28,19 @@ Russ's homebrewing site, built with Astro. It's just a hobby: never add anything
 5. **Older beers with no tasting:** set `tasting: {"state": "none"}`.
 6. **Gone:** set `status: "gone"`. Never delete a beer page.
 7. **Photos:** when Russ sends a photo to resize and compress, commit only the resized `.webp` version. Never commit the full-size original he sends, in any format.
+   - Russ says which beer a photo is for. If he doesn't, ask; never guess.
+   - Rotate it upright, crop it to a centered square (or toward the side Russ names), resize it to 1040x1040, remove all metadata (including GPS location), and save it as `public/photos/{year}/{beer-name}.webp`:
+     `size=$(convert IN -auto-orient -format '%[fx:min(w,h)]' info:) && convert IN -auto-orient -gravity center -crop "${size}x${size}+0+0" +repage -resize 1040x1040 -strip -quality 82 public/photos/{year}/{beer-name}.webp`
+     (for another crop, swap `center` for `north`, `south`, `east`, `west`, or a corner like `northwest`).
+   - Set `photo: "/photos/{year}/{beer-name}.webp"` in the beer file.
+   - Look at the result before committing. If the glass is cut off, crop again.
+   - Photos go straight to `main`, with no pull request. Run `npm run build` first, then confirm the Cloudflare build succeeds.
 
 Change nothing that wasn't asked for. Never guess a date, a status, a measurement, or an IBU: leave it empty and ask.
 
 ## Working in the repo
 
-- Work on a branch and open a pull request for Russ to review. Don't push to `main` unless he asks.
+- Work on a branch and open a pull request for Russ to review. Don't push to `main` unless he asks. Photos are the exception: they go straight to `main`.
 - `npm install`, then `npm run build` must pass before any pull request. `npm run dev` previews at localhost:4321 (search only works after a build: `npm run build && npm run preview`).
 - Keep the accessibility work intact: skip link, one `<main>`, visible focus ring, labeled form fields, tables with `th scope`, 44px tap targets, text contrast of 4.5:1 or better. Prairie Rust (`--rust`) is for fills and headlines 24px and up, never small text.
 - Check pages at 390px wide as well as desktop. Nothing should scroll sideways.
