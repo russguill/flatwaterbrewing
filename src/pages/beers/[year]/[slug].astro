@@ -28,11 +28,11 @@ const fermenting = d.status === 'fermenting';
 const tasting = d.tasting;
 const updates = [
   ...d.updates.map((u) => ({ ...u, kind: 'Update' })).reverse(),
-  { date: d.brewed, label: undefined, text: `Brew day.${d.og ? ` OG ${gravity(d.og)}.` : ''}${d.yeast ? ` Yeast: ${d.yeast}.` : ''}`, kind: 'Brewed' },
+  { date: d.brewed ?? undefined, label: undefined, text: `Brew day.${d.og ? ` OG ${gravity(d.og)}.` : ''}${d.yeast ? ` Yeast: ${d.yeast}.` : ''}`, kind: 'Brewed' },
 ];
 if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Packaged.', kind: 'Packaged' });
 ---
-<Base title={`${d.name} (${year})`} section="beers" searchable description={`${d.name}, a ${d.style} brewed ${formatDate(d.brewed)} at Flatwater Brewing.`}>
+<Base title={`${d.name} (${year})`} section="beers" searchable description={`${d.name}, a ${d.style} brewed ${d.brewed ? formatDate(d.brewed) : `in ${year}`} at Flatwater Brewing.`}>
   <article>
     <div class="wrap" style="padding-top: 40px">
       <nav aria-label="Breadcrumb" class="mono crumbs" data-pagefind-ignore>
@@ -65,12 +65,12 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
           )}
 
           <p class="mono dates">
-            Brewed {formatDate(d.brewed)}{d.packaged ? ` · Packaged ${formatDate(d.packaged)}` : ''}{d.version ? ` · Recipe ${d.version}` : ''}
+            Brewed {d.brewed ? formatDate(d.brewed) : `in ${year}`}{d.packaged ? ` · Packaged ${formatDate(d.packaged)}` : ''}{d.version ? ` · Recipe ${d.version}` : ''}
           </p>
 
           {fermenting && (
             <ol class="progress" aria-label="Progress">
-              <li class="done"><span class="bar"></span><strong>Brewed</strong><span class="mono">{formatShortDate(d.brewed)}</span></li>
+              <li class="done"><span class="bar"></span><strong>Brewed</strong><span class="mono">{formatShortDate(d.brewed) ?? year}</span></li>
               <li class="now" aria-current="step"><span class="bar"></span><strong>Fermenting</strong><span class="mono">Now</span></li>
               <li><span class="bar"></span><strong>Packaged</strong><span class="mono">Next</span></li>
               <li><span class="bar"></span><strong>Tasted</strong><span class="mono">Later</span></li>
@@ -92,9 +92,6 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
     <section class="wrap section" aria-labelledby="recipe">
       <div class="section-head" style="margin-bottom: 24px">
         <h2 id="recipe" class="display h2">The recipe</h2>
-        <span class="mono muted" style="font-size: 14px">
-          {[d.batchGallons && `${d.batchGallons} gal`, d.boilMinutes && `${d.boilMinutes} min boil`].filter(Boolean).join(' · ')}
-        </span>
       </div>
       <div class="recipe-grid">
         {d.grains.length > 0 && (
