@@ -7,6 +7,8 @@ styleGuide: "BJCP 2021 21A"
 brewed: "2026-09-26"
 packaged: "2026-10-15"
 status: "on-tap"
+photo: "/photos/beers/2026/westie-ipa.webp"
+photoPosition: "50% 30%"
 batchGallons: 5.45
 boilMinutes: 75
 og: 1.061
