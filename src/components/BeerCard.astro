@@ -17,7 +17,7 @@ const Heading = headingLevel;
     </div>
     <Heading class="card-title">{d.name}</Heading>
     <span class="card-meta">
-      Brewed {formatShortDate(d.brewed)}, {parts(beer).year}{d.abv ? ` · ${abv(d.abv)}% ABV` : ''}
+      Brewed {d.brewed ? `${formatShortDate(d.brewed)}, ` : 'in '}{parts(beer).year}{d.abv ? ` · ${abv(d.abv)}% ABV` : ''}
     </span>
   </div>
 </a>

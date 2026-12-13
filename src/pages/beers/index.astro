@@ -63,7 +63,7 @@ const onTap = beers.filter((b) => b.data.status === 'on-tap');
               <tr>
                 <th scope="row"><a href={beerUrl(b)}><strong>{b.data.name}</strong></a></th>
                 <td><a href={styleUrl(b.data.style)}>{b.data.style}</a></td>
-                <td class="mono" style="font-size: 15px">{formatShortDate(b.data.brewed)}, <a href={`/beers/${parts(b).year}/`}>{parts(b).year}</a></td>
+                <td class="mono" style="font-size: 15px">{b.data.brewed && `${formatShortDate(b.data.brewed)}, `}<a href={`/beers/${parts(b).year}/`}>{parts(b).year}</a></td>
                 <td class="num">{b.data.abv ? `${abv(b.data.abv)}%` : '—'}</td>
               </tr>
             ))}

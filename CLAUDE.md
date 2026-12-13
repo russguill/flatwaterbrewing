@@ -23,7 +23,7 @@ Russ's homebrewing site, built with Astro. It's just a hobby: never add anything
    - It leaves `packaged` and `status` empty.
    - Set `status: "fermenting"` for a beer brewed in the last few weeks only if Russ confirms it.
 2. **Updates:** add to `updates:` as `{"date": "YYYY-MM-DD", "text": "..."}`, using Russ's own words.
-3. **Packaging:** set `packaged`. Until a beer has a packaged date, the page labels FG and ABV as "expected." If Russ gives a measured FG or ABV, replace the recipe values. Set `status: "on-tap"` when he says it's on tap.
+3. **Packaging:** set `packaged`. Until a beer has a packaged date or is gone, the page labels FG and ABV as "expected." If Russ gives a measured FG or ABV, replace the recipe values. Set `status: "on-tap"` when he says it's on tap.
 4. **Tasting:** from Russ's recording or transcript, write the body of the beer file: about 100 words first (the group's overall take), then `### Aroma`, `### Flavor`, and `### Presentation`. Set `tasting.state: "done"`, `tasting.date`, `tasting.tasters`, `tasting.quote`/`quoteBy`, and `tasting.nextTime`. Use only what was said; never invent a flavor note. Ask Russ before naming a friend or quoting them.
 5. **Older beers with no tasting:** set `tasting: {"state": "none"}`.
 6. **Gone:** set `status: "gone"`. Never delete a beer page.

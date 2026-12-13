@@ -16,7 +16,8 @@ const beers = defineCollection({
     description: z.string().optional(),
     approach: z.string().optional(),
     photo: z.string().optional(),
-    brewed: z.coerce.date(),
+    // Null when the brew date wasn't recorded. The folder year still places the beer.
+    brewed: z.coerce.date().nullable().default(null),
     packaged: z.coerce.date().nullable().default(null),
     // Left empty until we know. Only an explicit status shows on the site.
     status: z.enum(['fermenting', 'on-tap', 'gone']).nullable().default(null),

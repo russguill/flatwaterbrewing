@@ -13,10 +13,15 @@ export function beerUrl(beer: Beer) {
   return `/beers/${year}/${slug}/`;
 }
 
-/** All beers, newest brew day first. */
+/** All beers, newest year first, then newest brew day. Beers with no recorded brew date go after the dated ones in their year. */
 export async function allBeers() {
   const beers = await getCollection('beers');
-  return beers.sort((a, b) => b.data.brewed.valueOf() - a.data.brewed.valueOf());
+  return beers.sort(
+    (a, b) =>
+      parts(b).year.localeCompare(parts(a).year) ||
+      (b.data.brewed?.valueOf() ?? -Infinity) - (a.data.brewed?.valueOf() ?? -Infinity) ||
+      a.data.name.localeCompare(b.data.name),
+  );
 }
 
 export async function years() {
