@@ -16,6 +16,8 @@ const beers = defineCollection({
     description: z.string().optional(),
     approach: z.string().optional(),
     photo: z.string().optional(),
+    // Where the short, wide card crop of the photo centres, as CSS object-position (e.g. "50% 30%").
+    photoPosition: z.string().optional(),
     // Null when the brew date wasn't recorded. The folder year still places the beer.
     brewed: z.coerce.date().nullable().default(null),
     packaged: z.coerce.date().nullable().default(null),

@@ -9,7 +9,7 @@ const d = beer.data;
 const Heading = headingLevel;
 ---
 <a class="card" href={beerUrl(beer)}>
-  {d.photo ? <img src={d.photo} alt="" style="height: 140px; width: 100%; object-fit: cover" /> : <BeerArt beer={beer} variant={index === undefined ? undefined : index % 3} />}
+  {d.photo ? <img src={d.photo} alt="" width="400" height="140" loading="lazy" style={`height: 140px; width: 100%; object-fit: cover; object-position: ${d.photoPosition ?? '50% 50%'}`} /> : <BeerArt beer={beer} variant={index === undefined ? undefined : index % 3} />}
   <div class="card-body">
     <div class="tags">
       <span class="tag tag-style">{d.style}</span>

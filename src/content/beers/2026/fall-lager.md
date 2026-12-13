@@ -6,6 +6,8 @@ styleGuide: "BJCP 2021 5D"
 brewed: "2026-10-03"
 packaged: "2026-11-14"
 status: "on-tap"
+photo: "/photos/beers/2026/fall-lager.webp"
+photoPosition: "50% 30%"
 batchGallons: 5.35
 boilMinutes: 90
 og: 1.047
