@@ -24,6 +24,8 @@ hops:
   - {"name": "Magnum", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "8%"}
   - {"name": "Perle", "amount": 15.0, "unit": "g", "use": "Boil", "minutes": 15, "alpha": "3.7%"}
 yeast: "Bock Yeast Gen 2"
+yeastStrain: "WLP833"
+yeastGeneration: 2
 other: []
 mash:
   - {"temp": 145, "minutes": 40}

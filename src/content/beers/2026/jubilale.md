@@ -25,6 +25,8 @@ hops:
   - {"name": "Fuggle", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 30, "alpha": "3.2%"}
   - {"name": "Fuggle", "amount": 25.0, "unit": "g", "use": "Boil", "minutes": 2, "alpha": "3.2%"}
 yeast: "German Ale Gen 2"
+yeastStrain: "WLP036"
+yeastGeneration: 2
 other:
   - {"name": "Yeast Nutrient", "amount": 1.0, "unit": "tsp", "use": "Boil", "minutes": 5}
 mash:
