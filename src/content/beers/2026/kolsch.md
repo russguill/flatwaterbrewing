@@ -22,6 +22,9 @@ hops:
   - {"name": "Perle", "amount": 32.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "3.7%"}
   - {"name": "Hallertauer Mittelfrüher", "amount": 30.0, "unit": "g", "use": "Boil", "minutes": 15, "alpha": "2.2%"}
 yeast: "White Labs Kolsch Gen 3 - Start fermentation at 62º - Warm to 66º when approx 1.014"
+yeastStrain: "WLP029"
+yeastGeneration: 3
+yeastNotes: "Start fermentation at 62º. Warm to 66º when approx 1.014."
 other:
   - {"name": "Yeast Nutrient", "amount": 1.0, "unit": "tsp", "use": "Boil", "minutes": 5}
 mash:

@@ -40,6 +40,8 @@ const beers = defineCollection({
     yeastStrain: z.enum(Object.keys(yeasts) as [string, ...string[]]).optional(),
     // How many times this yeast has been repitched (Gen 1 = fresh pack). Leave empty if unknown.
     yeastGeneration: z.number().int().positive().optional(),
+    // Russ's own fermentation notes for the yeast, shown under the strain link.
+    yeastNotes: z.string().optional(),
     other: z.array(z.object({ name: z.string(), use: z.string().optional(), minutes: z.number().optional(), ...amount })).default([]),
     mash: z.array(z.object({ temp: z.number().optional(), step: z.string().optional(), minutes: z.number().nullable().optional() })).default([]),
     water: z.array(z.string()).default([]),

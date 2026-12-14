@@ -146,6 +146,7 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
             {yeast
               ? <p><a href={yeast.url} target="_blank" rel="noopener noreferrer">{yeastLabel(yeast)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>{d.yeastGeneration && <>, generation {d.yeastGeneration}</>}</p>
               : <p>{d.yeast}</p>}
+            {yeast && d.yeastNotes && <p>{d.yeastNotes}</p>}
           </div>
         )}
         {d.mash.length > 0 && (

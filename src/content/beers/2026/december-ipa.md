@@ -28,6 +28,8 @@ hops:
   - {"name": "Simcoe", "amount": 28.0, "unit": "g", "use": "Dry hop", "alpha": "8.2%"}
   - {"name": "Krush (Lupomax)", "amount": 28.0, "unit": "g", "use": "Dry hop", "alpha": "18.0%"}
 yeast: "34/70 Gen 1"
+yeastStrain: "W-34/70"
+yeastGeneration: 1
 other: []
 mash:
   - {"temp": 150, "minutes": 60}

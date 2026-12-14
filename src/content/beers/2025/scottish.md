@@ -24,6 +24,8 @@ grains:
 hops:
   - {"name": "Magnum", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "10.7%"}
 yeast: "Scottish (WLP028) Gen 1"
+yeastStrain: "WLP028"
+yeastGeneration: 1
 other: []
 mash:
   - {"temp": 150, "minutes": 60}
