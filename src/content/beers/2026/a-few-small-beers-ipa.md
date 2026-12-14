@@ -27,6 +27,8 @@ hops:
   - {"name": "Citra", "amount": 56.0, "unit": "g", "use": "Dry hop", "alpha": "12.4%"}
   - {"name": "Mosaic", "amount": 56.0, "unit": "g", "use": "Dry hop", "alpha": "10.9%"}
 yeast: "White Labs London Fog - Gen 5"
+yeastStrain: "WLP066"
+yeastGeneration: 5
 other: []
 mash:
   - {"temp": 158, "minutes": 75}

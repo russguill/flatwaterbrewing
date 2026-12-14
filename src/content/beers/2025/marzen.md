@@ -22,6 +22,7 @@ hops:
   - {"name": "Magnum", "amount": 14.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "11.2%"}
   - {"name": "Tettnanger", "amount": 16.0, "unit": "g", "use": "Boil", "minutes": 15, "alpha": "2%"}
 yeast: "WLP 860 Munich Dry Yeast"
+yeastStrain: "WLP860"
 other: []
 mash:
   - {"temp": 145, "minutes": 40}

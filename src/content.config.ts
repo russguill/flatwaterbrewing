@@ -1,6 +1,7 @@
 import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
+import { yeasts } from './data/yeasts';
 
 const amount = { amount: z.number(), unit: z.string() };
 
@@ -35,6 +36,10 @@ const beers = defineCollection({
     grains: z.array(z.object({ name: z.string(), supplier: z.string().optional(), share: z.number().nullable().optional(), ...amount })).default([]),
     hops: z.array(z.object({ name: z.string(), use: z.string(), minutes: z.number().optional(), alpha: z.string().optional(), ...amount })).default([]),
     yeast: z.string().nullable().optional(),
+    // Strain code from src/data/yeasts.ts (e.g. "WLP833"). When set, the page shows the lab's product name and links to it.
+    yeastStrain: z.enum(Object.keys(yeasts) as [string, ...string[]]).optional(),
+    // How many times this yeast has been repitched (Gen 1 = fresh pack). Leave empty if unknown.
+    yeastGeneration: z.number().int().positive().optional(),
     other: z.array(z.object({ name: z.string(), use: z.string().optional(), minutes: z.number().optional(), ...amount })).default([]),
     mash: z.array(z.object({ temp: z.number().optional(), step: z.string().optional(), minutes: z.number().nullable().optional() })).default([]),
     water: z.array(z.string()).default([]),

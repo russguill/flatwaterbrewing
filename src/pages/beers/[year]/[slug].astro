@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import BeerArt from '../../../components/BeerArt.astro';
+import { yeasts, yeastLabel } from '../../../data/yeasts';
 import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, abv, srm, qty, styleUrl } from '../../../lib/beers';
 
 export async function getStaticPaths() {
@@ -25,11 +26,14 @@ const stats = [
   { label: 'IBU', value: d.ibu ?? null, note: null },
 ].filter((s) => s.value !== null);
 
+const yeast = d.yeastStrain ? yeasts[d.yeastStrain] : undefined;
+const yeastText = yeast ? `${yeastLabel(yeast)}${d.yeastGeneration ? `, generation ${d.yeastGeneration}` : ''}` : d.yeast;
+
 const fermenting = d.status === 'fermenting';
 const tasting = d.tasting;
 const updates = [
   ...d.updates.map((u) => ({ ...u, kind: 'Update' })).reverse(),
-  { date: d.brewed ?? undefined, label: undefined, text: `Brew day.${d.og ? ` OG ${gravity(d.og)}.` : ''}${d.yeast ? ` Yeast: ${d.yeast}.` : ''}`, kind: 'Brewed' },
+  { date: d.brewed ?? undefined, label: undefined, text: `Brew day.${d.og ? ` OG ${gravity(d.og)}.` : ''}${yeastText ? ` Yeast: ${yeastText}.` : ''}`, kind: 'Brewed' },
 ];
 if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Packaged.', kind: 'Packaged' });
 ---
@@ -136,10 +140,12 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
       </div>
 
       <div class="recipe-notes">
-        {d.yeast && (
+        {yeastText && (
           <div class="note-block">
             <h3 class="eyebrow">Yeast</h3>
-            <p>{d.yeast}</p>
+            {yeast
+              ? <p><a href={yeast.url} target="_blank" rel="noopener noreferrer">{yeastLabel(yeast)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>{d.yeastGeneration && <>, generation {d.yeastGeneration}</>}</p>
+              : <p>{d.yeast}</p>}
           </div>
         )}
         {d.mash.length > 0 && (
