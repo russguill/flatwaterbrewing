@@ -25,9 +25,8 @@ grains:
 hops:
   - {"name": "Magnum", "amount": 16.0, "unit": "g", "use": "Boil", "minutes": 55, "alpha": "12%"}
   - {"name": "Perle", "amount": 32.0, "unit": "g", "use": "Boil", "minutes": 12, "alpha": "3.5%"}
-yeast: "White Labs WLP036 - Gen 1"
+yeast: "White Labs WLP036"
 yeastStrain: "WLP036"
-yeastGeneration: 1
 other:
   - {"name": "Yeast Nutrient", "amount": 1.0, "unit": "tsp", "use": "Boil", "minutes": 5}
 mash:

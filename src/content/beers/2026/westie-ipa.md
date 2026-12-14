@@ -26,9 +26,8 @@ hops:
   - {"name": "Krush (Lupomax)", "amount": 28.0, "unit": "g", "use": "Boil", "minutes": 10, "alpha": "18.0%"}
   - {"name": "Krush (Lupomax)", "amount": 28.0, "unit": "g", "use": "Whirlpool", "minutes": 20, "alpha": "18.0%"}
   - {"name": "Krush (Lupomax)", "amount": 40.0, "unit": "g", "use": "Dry hop", "alpha": "18.0%"}
-yeast: "Chico Gen 2"
+yeast: "Chico"
 yeastStrain: "WLP001"
-yeastGeneration: 2
 other: []
 mash:
   - {"temp": 148, "minutes": 75}

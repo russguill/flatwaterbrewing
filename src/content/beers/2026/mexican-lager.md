@@ -23,9 +23,8 @@ grains:
 hops:
   - {"name": "Magnum", "amount": 18.0, "unit": "g", "use": "Boil", "minutes": 60, "alpha": "8%"}
   - {"name": "Hallertauer Mittelfrüher", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 10, "alpha": "2%"}
-yeast: "Que Bueno Gen 2"
+yeast: "Que Bueno"
 yeastStrain: "L09"
-yeastGeneration: 2
 other: []
 mash: []
 water:

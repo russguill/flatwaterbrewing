@@ -22,9 +22,8 @@ hops:
   - {"name": "Magnum", "amount": 25.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "8%"}
   - {"name": "Hallertauer Mittelfrüher", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 15, "alpha": "2.8%"}
   - {"name": "Hallertauer Mittelfrüher", "amount": 30.0, "unit": "g", "use": "Boil", "minutes": 5, "alpha": "2.8%"}
-yeast: "White Labs Munich Gen 5"
+yeast: "White Labs Munich"
 yeastStrain: "WLP860"
-yeastGeneration: 5
 other:
   - {"name": "Yeast Nutrient", "amount": 1.0, "unit": "tsp", "use": "Boil", "minutes": 5}
 mash:

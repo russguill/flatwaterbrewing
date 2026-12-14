@@ -27,7 +27,9 @@ const stats = [
 ].filter((s) => s.value !== null);
 
 const yeast = d.yeastStrain ? yeasts[d.yeastStrain] : undefined;
-const yeastText = yeast ? `${yeastLabel(yeast)}${d.yeastGeneration ? `, generation ${d.yeastGeneration}` : ''}` : d.yeast;
+// Russ doesn't want yeast generations on the site, so any "Gen 2" left in free text is dropped.
+const noGen = (t?: string | null) => t?.replace(/\s*-?\s*\bgen(eration)?\s*\d+\b/gi, '').replace(/[\s-]+$/, '') || null;
+const yeastText = yeast ? yeastLabel(yeast) : noGen(d.yeast);
 
 const fermenting = d.status === 'fermenting';
 const tasting = d.tasting;
@@ -144,8 +146,8 @@ if (d.packaged) updates.unshift({ date: d.packaged, label: undefined, text: 'Pac
           <div class="note-block">
             <h3 class="eyebrow">Yeast</h3>
             {yeast
-              ? <p><a href={yeast.url} target="_blank" rel="noopener noreferrer">{yeastLabel(yeast)}<span class="visually-hidden"> (opens in a new tab)</span><span aria-hidden="true"> ↗</span></a>{d.yeastGeneration && <>, generation {d.yeastGeneration}</>}</p>
-              : <p>{d.yeast}</p>}
+              ? <p><a href={yeast.url} target="_blank" rel="noopener noreferrer">{yeastLabel(yeast)}<span class="visually-hidden"> (opens in a new tab)</span></a></p>
+              : <p>{yeastText}</p>}
             {yeast && d.yeastNotes && <p>{d.yeastNotes}</p>}
           </div>
         )}

@@ -99,7 +99,8 @@ def parse_notes(notes):
         elif line.lower().startswith("add "):
             water.append(line.rstrip("."))
         else:
-            yeast = line  # the remaining line in these files is the yeast and generation
+            # the remaining line is the yeast and generation; the site leaves generation out
+            yeast = re.sub(r"\s*-?\s*\bgen(eration)?\s*\d+\b", "", line, flags=re.I).rstrip(" -")
     log = [l.strip() for l in after.splitlines() if l.strip()]
     return mash, water, yeast, log, before
 

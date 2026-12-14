@@ -22,9 +22,8 @@ grains:
 hops:
   - {"name": "Magnum", "amount": 18.0, "unit": "g", "use": "Boil", "minutes": 60, "alpha": "8%"}
   - {"name": "Tettnanger", "amount": 22.0, "unit": "g", "use": "Boil", "minutes": 10, "alpha": "2.5%"}
-yeast: "Que Bueno Gen 3"
+yeast: "Que Bueno"
 yeastStrain: "L09"
-yeastGeneration: 3
 other: []
 mash:
   - {"temp": 149, "minutes": 75}

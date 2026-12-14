@@ -23,9 +23,8 @@ grains:
   - {"name": "Carafa Special TYPE II", "amount": 2.0, "unit": "oz", "supplier": "Weyermann", "share": 1.0}
 hops:
   - {"name": "Magnum", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "10.7%"}
-yeast: "Scottish (WLP028) Gen 1"
+yeast: "Scottish (WLP028)"
 yeastStrain: "WLP028"
-yeastGeneration: 1
 other: []
 mash:
   - {"temp": 150, "minutes": 60}

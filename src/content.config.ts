@@ -38,8 +38,6 @@ const beers = defineCollection({
     yeast: z.string().nullable().optional(),
     // Strain code from src/data/yeasts.ts (e.g. "WLP833"). When set, the page shows the lab's product name and links to it.
     yeastStrain: z.enum(Object.keys(yeasts) as [string, ...string[]]).optional(),
-    // How many times this yeast has been repitched (Gen 1 = fresh pack). Leave empty if unknown.
-    yeastGeneration: z.number().int().positive().optional(),
     // Russ's own fermentation notes for the yeast, shown under the strain link.
     yeastNotes: z.string().optional(),
     other: z.array(z.object({ name: z.string(), use: z.string().optional(), minutes: z.number().optional(), ...amount })).default([]),

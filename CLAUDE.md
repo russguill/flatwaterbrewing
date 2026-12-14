@@ -17,6 +17,7 @@ Russ's homebrewing site, built with Astro. It's just a hobby: never add anything
 
 1. **Brew day:** Russ sends a BeerTools Pro `.btp` file and its PDF export. Run `python3 tools/btp_to_beer.py file.btp file.pdf`. It writes the beer page from what the file holds and never overwrites an existing page (`--force` replaces it, which loses any updates and tasting notes already added by hand).
    - It reads: name, brew date (`<b:Date>`), style, batch size, boil time, grains, hops (stage 2 boil, 3 whirlpool, 5 dry hop), extras, planned OG and FG, mash steps, water additions, and yeast from the notes. Lines after the `——` divider in the notes become updates.
+   - Yeast: never show the yeast generation ("Gen 2") anywhere on the site. The converter strips it. Set `yeastStrain` to a code from `src/data/yeasts.ts` (it mirrors Russ's Yeast Inventory Google Sheet) so the page links to the lab's product page.
    - The PDF supplies BeerTools' own IBU (Bitterness), SRM (Color), and ABV (Alcohol), which the .btp file doesn't store. PDFs are matched to .btp files by the recipe title on the PDF's first line.
    - Without a PDF, it estimates ABV from OG and FG and SRM with the Morey formula (`srmEstimated: true`), and leaves `ibu` empty. Never calculate IBU.
    - To add PDF numbers to pages that already exist: `python3 tools/btp_to_beer.py file.btp file.pdf --update-stats`. It changes only `abv`, `srm`, `srmEstimated`, and `ibu`.

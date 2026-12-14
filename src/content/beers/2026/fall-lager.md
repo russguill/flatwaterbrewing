@@ -24,9 +24,8 @@ grains:
 hops:
   - {"name": "Nugget", "amount": 15.0, "unit": "g", "use": "Boil", "minutes": 65, "alpha": "11%"}
   - {"name": "Perle", "amount": 20.0, "unit": "g", "use": "Boil", "minutes": 15, "alpha": "3.7%"}
-yeast: "WLP833 Bock Yeast Gen 2"
+yeast: "WLP833 Bock Yeast"
 yeastStrain: "WLP833"
-yeastGeneration: 2
 other:
   - {"name": "Yeast Nutrient", "amount": 1.0, "unit": "tsp", "use": "Boil", "minutes": 5}
 mash:
