@@ -2,7 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../../layouts/Base.astro';
 import BeerArt from '../../../components/BeerArt.astro';
-import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, abv, qty, styleUrl } from '../../../lib/beers';
+import { allBeers, parts, beerUrl, statusLabel, formatDate, formatShortDate, gravity, abv, srm, qty, styleUrl } from '../../../lib/beers';
 
 export async function getStaticPaths() {
   const beers = await allBeers();
@@ -21,7 +21,7 @@ const stats = [
   { label: 'ABV', value: d.abv ? `${abv(d.abv)}%` : null, note: final ? null : 'expected' },
   { label: 'OG', value: gravity(d.og), note: null },
   { label: 'FG', value: gravity(d.fg), note: final ? null : 'expected' },
-  { label: 'SRM', value: d.srm ?? null, note: d.srmEstimated ? 'est.' : null },
+  { label: 'SRM', value: srm(d.srm), note: d.srmEstimated ? 'est.' : null },
   { label: 'IBU', value: d.ibu ?? null, note: null },
 ].filter((s) => s.value !== null);
 

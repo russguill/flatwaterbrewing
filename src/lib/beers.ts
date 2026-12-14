@@ -62,6 +62,11 @@ export function abv(value: number | null | undefined) {
   return value ? value.toFixed(1) : null;
 }
 
+// SRM shows one place after the decimal too (6.87 → 6.9).
+export function srm(value: number | null | undefined) {
+  return value ? value.toFixed(1) : null;
+}
+
 export function gravity(value: number | null | undefined) {
   return value ? value.toFixed(3) : null;
 }
