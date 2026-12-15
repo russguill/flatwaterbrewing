@@ -1,0 +1,19 @@
+# Security headers, applied by Cloudflare to every page and file on the site.
+# Check the result at https://securityheaders.com/?q=flatwaterbrew.com
+#
+# Content-Security-Policy lists every place the site loads things from:
+#   - Google Tag Manager and Google Analytics (scripts, tracking pixels, beacons)
+#   - Google Fonts (the stylesheet and the font files)
+#   - 'wasm-unsafe-eval' and worker-src blob: are for Pagefind search
+#   - style-src allows inline styles because the pages use style="" attributes
+# Inline <script> blocks are not allowed. Put scripts in public/js/ instead.
+# If you add a new outside service (a video embed, another font host, etc.),
+# add its domain here or the browser will block it.
+
+/*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://*.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com; connect-src 'self' https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; upgrade-insecure-requests
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
