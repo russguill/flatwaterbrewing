@@ -12,16 +12,7 @@ import Base from '../layouts/Base.astro';
 </Base>
 
 <script is:inline src="/pagefind/pagefind-ui.js"></script>
-<script is:inline>
-  window.addEventListener('DOMContentLoaded', () => {
-    if (!window.PagefindUI) {
-      document.getElementById('search').innerHTML = '<p>Search is built when the site is built, so it isn’t available in development. Browse <a href="/beers/">every beer</a> instead.</p>';
-      return;
-    }
-    new window.PagefindUI({ element: '#search', showSubResults: false, showImages: false, resetStyles: false,
-      translations: { placeholder: 'Try “saison” or “Citra”' } });
-  });
-</script>
+<script is:inline src="/js/search.js"></script>
 
 <style is:global>
   #search {
