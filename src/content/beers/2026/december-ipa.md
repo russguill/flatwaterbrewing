@@ -4,7 +4,7 @@ recipeName: "2026 December IPA"
 style: "American IPA"
 styleGuide: "BJCP 2021 21A"
 brewed: "2026-11-28"
-packaged: null
+packaged: "2026-12-18"
 status: "on-tap"
 batchGallons: 5.57
 boilMinutes: 65
