@@ -38,7 +38,24 @@ water:
   - "Add 2.8 grams of CC and 6.3 grams of gypsum to sparge"
 updates: 
   - {"text": "In secondary."}
-tasting: {"state": "pending"}
+photo: "/photos/2026/december-ipa.webp"
+tasting:
+  state: "done"
+  date: "2026-12-20"
+  nextTime:
+    - "Mash cooler, around 147 to 148°F, so it finishes drier."
+    - "Dry hop in the low 50s°F, warm enough to help the aroma while still keeping hop creep down."
+    - "Use 34/70 for more IPAs."
 ---
 
-<!-- Tasting write-up goes here once the tasting session happens: a ~100-word summary, then ### Aroma, ### Flavor, and ### Presentation. -->
+This one finished at a higher gravity than I wanted. I'd call it underattenuated, so I expected it to taste heavy. It doesn't. It still has a brightness I wouldn't expect from a beer that finished this high. The malt stays out of the way (it's just 2-row and C40), and the whole beer is about the hops: Columbus, Citra, Simcoe, and Krush. It's very drinkable, and it came out clean on 34/70, which has me thinking I should use that yeast for more IPAs.
+
+### Aroma
+
+There's some fun citrus on the nose, but the aroma just isn't there the way I want it. I think that's because of my cold dry hop.
+
+### Flavor
+
+The bitterness up front is aggressive, the way a good, solid West Coast IPA should be. Behind it there's a little pine and the kind of fruit you can't quite put a name to. On the back end it has the quality every IPA review describes with one particular adjective. I hate that adjective, so you'll have to fill it in yourself.
+
+I once brewed Krush as a single-hop IPA, and it was one-dimensional at best (boring, really). Paired with other hops, it does much better.
