@@ -37,7 +37,7 @@ water:
   - "Add 2.1 grams of CC, 4.7 grams of gypsum, and 2 ml of lactic to mash"
   - "Add 2.8 grams of CC and 6.3 grams of gypsum to sparge"
 updates: 
-  - {"text": "In secondary."}
+  - {"date": "2026-12-12", "text": "In secondary."}
 photo: "/photos/2026/december-ipa.webp"
 tasting:
   state: "done"
