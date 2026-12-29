@@ -8,9 +8,9 @@ packaged: null
 status: "fermenting"
 batchGallons: 4.45
 boilMinutes: 75
-og: 1.076
-fg: 1.021
-abv: 7.19
+og: 1.066
+fg: 1.020
+abv: 6.0
 srm: 15.52
 srmEstimated: false
 ibu: 41.7
