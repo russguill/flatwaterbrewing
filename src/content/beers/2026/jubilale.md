@@ -4,8 +4,8 @@ recipeName: "2026 Jubilale"
 style: "Old Ale"
 styleGuide: "BJCP 2021 17B"
 brewed: "2026-12-12"
-packaged: null
-status: "fermenting"
+packaged: "2027-01-02"
+status: null
 batchGallons: 4.45
 boilMinutes: 75
 og: 1.066
